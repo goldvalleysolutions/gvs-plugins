@@ -2,7 +2,7 @@
 
 Basic task and calendar coordination for a small office, on personal Claude (Free or Pro). It keeps a task list in your own notes: to-dos, who they are assigned to (including other staff), due dates, and meetings from your Google Calendar. Then you just ask.
 
-**Status: 0.1.6.** Ready to try, and free under the [MIT License](../../LICENSE). A human install test of 0.1.0 has passed. A rerun of the remaining model-eval cases is still outstanding.
+**Status: 0.1.6.** Ready to try, and free under the [MIT License](../../LICENSE). A human install test of 0.1.0 has passed. The 0.1.6 model eval scored 1.000 on every case across 3 runs, and all four gates passed.
 
 ## What you can ask
 
@@ -37,13 +37,17 @@ Coordinator writes plain files in your working folder under `memory/coordinator/
 
 ## Install
 
-The Claude desktop app and claude.ai **Add marketplace** field accepts a GitHub `owner/repo` or a full Git URL only, for example `goldvalleysolutions/gvs-plugins` or `https://github.com/goldvalleysolutions/gvs-plugins`. Those use the default branch (`main`). A branch suffix such as `#coordinator-pilot` is rejected there ("Marketplace source format is invalid"). See [Use plugins in Claude](https://support.claude.com/en/articles/13837440-use-plugins-in-claude) and the [Plugins overview](https://claude.com/docs/plugins/overview).
+The usual path is **Add marketplace** with `goldvalleysolutions/gvs-plugins` (or the HTTPS URL `https://github.com/goldvalleysolutions/gvs-plugins`). The Claude desktop app and claude.ai **Add marketplace** field accepts a GitHub `owner/repo` or a full Git URL only. Those use the default branch (`main`), which includes Coordinator and the marketplace files. A branch suffix such as `#branch-name` is rejected there ("Marketplace source format is invalid"). See [Use plugins in Claude](https://support.claude.com/en/articles/13837440-use-plugins-in-claude) and the [Plugins overview](https://claude.com/docs/plugins/overview).
 
-Until Coordinator is on `main`, install it in the desktop app by uploading the zip below, or add this branch from the Claude Code CLI.
+You can also upload a zip (section 2) or add the marketplace from the Claude Code CLI (section 3).
 
-### 1. On claude.ai or the Claude desktop app: upload the zip (the path that works today)
+### 1. On claude.ai or the Claude desktop app
 
-From a checkout of the `coordinator-pilot` branch, at the repository root:
+Open **Customize > Plugins**. Choose **Add > Add marketplace**, enter `goldvalleysolutions/gvs-plugins`, then pick Coordinator and select **Add**. Do not enter `goldvalleysolutions/gvs-plugins#…` in Add marketplace; that form is rejected. To install from a zip instead, see the next section.
+
+### 2. Upload a zip
+
+From a checkout of this repository, at the repository root:
 
 ```bash
 mkdir -p dist-pilot
@@ -66,18 +70,14 @@ The archive can hold the `coordinator` folder as its single top-level entry (thi
 
 A plugin package may be up to 200 MB and 5,000 files ([platform limits](https://claude.com/docs/plugins/platform-support)); this zip is far under both. Coordinator is skills-only; skills load in chat, Cowork, and Claude Code.
 
-Once Coordinator is on `main`, you can instead choose **Add > Add marketplace**, enter `goldvalleysolutions/gvs-plugins`, and add Coordinator from the list.
-
-### 2. Claude Code CLI (fallback, works on this branch today)
-
-The `#ref` suffix is documented for Claude Code ([Install plugins](https://code.claude.com/docs/en/plugins/install)), not for the desktop Add marketplace field:
+### 3. Claude Code CLI
 
 ```bash
-claude plugin marketplace add goldvalleysolutions/gvs-plugins#coordinator-pilot
+claude plugin marketplace add goldvalleysolutions/gvs-plugins
 claude plugin install coordinator@goldvalleysolutions
 ```
 
-The same `#coordinator-pilot` suffix also works on the full Git URL: `https://github.com/goldvalleysolutions/gvs-plugins.git#coordinator-pilot`. Once `main` has this code, drop the `#coordinator-pilot` and use `goldvalleysolutions/gvs-plugins`.
+The same commands work with the full Git URL: `https://github.com/goldvalleysolutions/gvs-plugins.git`. The `#ref` suffix is documented for Claude Code ([Install plugins](https://code.claude.com/docs/en/plugins/install)), not for the desktop Add marketplace field.
 
 Questions? Use the contact form on our website: [goldvalleysolutions.com/#contact](https://goldvalleysolutions.com/#contact).
 
@@ -85,7 +85,7 @@ Questions? Use the contact form on our website: [goldvalleysolutions.com/#contac
 
 About 20 minutes. Use a scratch folder and invented tasks. Tick each box; write down anything surprising.
 
-1. [ ] Install Coordinator with the zip upload in Customize > Plugins (recommended), or with the Claude Code CLI command above. Expected: Coordinator is listed with four skills (setup, tasks, schedule, self-test).
+1. [ ] Install Coordinator with **Add marketplace** (`goldvalleysolutions/gvs-plugins`) in Customize > Plugins (recommended), or with the zip upload or the Claude Code CLI command above. Expected: Coordinator is listed with four skills (setup, tasks, schedule, self-test).
 2. [ ] Open a new empty folder in Claude Code or a Cowork project. Type "Set me up."
    Expected: a short explanation, then it asks before creating a `memory/coordinator/` folder, and asks about Google Calendar and who you assign work to.
 3. [ ] Say yes. Name one person (for example Bob). Skip the calendar, or connect Google Calendar from Customize > Connectors if you want to test it.
