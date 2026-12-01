@@ -25,7 +25,7 @@ Queries: today-snapshot, week-view, day-tuesday, completed-this-week, bob-last-w
 1. Offline, in CI: `run_evals.py check` (and the unit tests).
 2. Offline grading of answers collected by hand: `run_evals.py grade`.
 3. Model eval by a maintainer: `claude plugin eval . --scaffold --allow-tools Write Edit --no-publish --runs 3`. Needs a login and uses that account's plan usage.
-4. Human install-and-use test: steps in the plugin README.
+4. Human install-and-use test: covers the real Google Calendar connector and the multi-turn setup and self-test flows (see Known limits).
 
 ## Pass bar (approved)
 
