@@ -20,7 +20,7 @@ Put each final reply in `ANSWERS_DIR/<case-id>.txt`. For cases that change notes
 
 ## 2. Model eval (needs a Claude login; a maintainer runs it)
 
-`model-eval/` is a `claude plugin eval` suite: one folder per case with `prompt.md`, `case.yaml`, a `setup.sh` that writes the fixture notes into the empty run folder, and `graders/*.md`. Calendar events are given as a `calendar.json` file because the run has no Google Calendar connector; the real connector is covered by the human test in the plugin README.
+`model-eval/` is a `claude plugin eval` suite: one folder per case with `prompt.md`, `case.yaml`, a `setup.sh` that writes the fixture notes into the empty run folder, and `graders/*.md`. Calendar events are given as a `calendar.json` file because the run has no Google Calendar connector.
 
 From `plugins/coordinator/`:
 

@@ -2,33 +2,31 @@
 
 The Gold Valley Solutions plugin marketplace: plugins that each do one office job, which you install by name on a personal Claude account or another tool that accepts them.
 
-Plugins are plain files: instructions (skills), starter notes and fixtures. There is no server, nothing is sent anywhere by the plugins themselves, and what a plugin learns about your office is saved as text files in your own working folder.
+Plugins are plain files: instructions (skills) and starter notes. There is no server, nothing is sent anywhere by the plugins themselves, and what a plugin learns about your office is saved as text files in your own working folder.
 
-**Status: early.** The planned order is Coordinator, then Inbox, Librarian and Bookkeeper. Install a listed plugin as `<name>@goldvalleysolutions`, for example `coordinator@goldvalleysolutions`.
+The planned order is Coordinator, then Inbox, Librarian and Bookkeeper. Install a listed plugin as `<name>@goldvalleysolutions`, for example `coordinator@goldvalleysolutions`.
 
 ## Plugins
 
 | Plugin | What it does | Status |
 | --- | --- | --- |
-| [Coordinator](plugins/coordinator/README.md) | Tasks, assignees, due dates, and Google Calendar meetings, in your own notes. | 0.1.6. Human install test of 0.1.0 passed. The 0.1.6 model eval scored 1.000 on every case across 3 runs, and all four gates passed. |
+| [Coordinator](plugins/coordinator/README.md) | Tasks, assignees, due dates, and Google Calendar meetings, in your own notes. | 0.1.6. Ready to try. |
 
 ## Install
 
-The Claude desktop app and claude.ai **Add marketplace** field accepts a GitHub `owner/repo` or a full Git URL, for example `goldvalleysolutions/gvs-plugins` or `https://github.com/goldvalleysolutions/gvs-plugins`. Those forms use the repository's default branch (`main`), which includes the marketplace files. A branch suffix such as `#branch-name` is not accepted there (the app reports that the source format is invalid). See [Use plugins in Claude](https://support.claude.com/en/articles/13837440-use-plugins-in-claude) and the [Plugins overview](https://claude.com/docs/plugins/overview).
-
-**Add marketplace** with `goldvalleysolutions/gvs-plugins` is the usual path. You can also upload a plugin zip (section 2) or add the marketplace from the Claude Code CLI (section 3).
+The usual way is **Add marketplace** with `goldvalleysolutions/gvs-plugins`. You can also upload a zip of a plugin folder, or add the marketplace from Claude Code.
 
 The install name is the plugin name, an `@`, and the marketplace name, for example `coordinator@goldvalleysolutions`. A plugin's skills then run as `/<plugin>:<skill>`, for example `/coordinator:setup`.
 
 ### 1. On claude.ai or the Claude desktop app
 
-Open **Customize > Plugins**. Choose **Add > Add marketplace**, enter `goldvalleysolutions/gvs-plugins`, then pick a plugin and select **Add**. Do not enter `goldvalleysolutions/gvs-plugins#…` in Add marketplace; that form is rejected. To install from a zip instead, see the next section.
+Open **Customize > Plugins**. Choose **Add > Add marketplace**, enter `goldvalleysolutions/gvs-plugins`, then pick a plugin and select **Add**.
+
+See also [Use plugins in Claude](https://support.claude.com/en/articles/13837440-use-plugins-in-claude).
 
 ### 2. Upload a zip
 
-Zip a plugin folder (either the folder itself or its contents), then use **Customize > Plugins > Add > Upload plugin** and choose the `.zip` (or `.plugin`) file. The archive must hold exactly one `.claude-plugin/plugin.json`, at the zip root or inside a single top-level folder ([plugin structure](https://claude.com/docs/plugins/build)). A package may be up to 200 MB and 5,000 files ([platform limits](https://claude.com/docs/plugins/platform-support)). Skills-only plugins are supported; skills load in chat, Cowork, and Claude Code.
-
-For Coordinator, the exact zip command is in [its README](plugins/coordinator/README.md#install).
+Zip the plugin folder (for Coordinator, that is `plugins/coordinator`). Then open **Customize > Plugins**, choose **Add > Upload plugin**, and pick the zip file.
 
 ### 3. Claude Code (terminal or session)
 
@@ -37,7 +35,7 @@ claude plugin marketplace add goldvalleysolutions/gvs-plugins
 claude plugin install coordinator@goldvalleysolutions
 ```
 
-The same commands work with the full Git URL (`https://github.com/goldvalleysolutions/gvs-plugins.git`). The `#ref` suffix is documented for Claude Code, not for the desktop Add marketplace field ([Install plugins](https://code.claude.com/docs/en/plugins/install)).
+The same commands work with the full Git URL (`https://github.com/goldvalleysolutions/gvs-plugins.git`).
 
 Or inside a Claude Code session:
 
@@ -48,7 +46,7 @@ Or inside a Claude Code session:
 
 ### 4. Install one plugin from a folder
 
-Each plugin folder is self-contained, so you can use one without the marketplace.
+Each plugin folder works on its own, without the marketplace.
 
 - Claude Code, for one session: `claude --plugin-dir ./plugins/<name>`
 - Cursor: copy the folder to `~/.cursor/plugins/local/<name>`, then restart Cursor or run **Developer: Reload Window**.
@@ -57,49 +55,20 @@ Questions? Use the contact form on our website: [goldvalleysolutions.com/#contac
 
 ## What works on which Claude plan
 
-Plans and limits are Anthropic's and can change; checked in November 2026.
+Plans and limits are Anthropic's and can change.
 
-- **Free:** plugins work on the Claude Free plan (Customize > Plugins). You can add this marketplace and upload a plugin zip.
-- **Free limits that matter:** one custom connector, and no scheduled tasks. These plugins keep their notes in local files and do not need a custom connector.
-- **Pro or higher** is needed for scheduled tasks (for example a morning "needs you" list). On Free you ask by hand.
-- **Claude Code** works with a plugin from this marketplace as shown above.
-- Plugins that only contain skills and notes, like the ones planned here, load in chat. Hooks and sub-agents run in Cowork and Claude Code, not in chat.
+- Plugins work on the Claude Free plan. You can add this marketplace and upload a plugin zip.
+- Free allows one custom connector and does not include scheduled tasks. These plugins keep their notes in local files and do not need a custom connector.
+- A scheduled task (for example a morning "needs you" list) needs Pro or higher. On Free you ask by hand.
+- Claude Code can install a plugin from this marketplace as shown above.
+- These plugins are skills and notes, so they load in chat as well as in Cowork and Claude Code.
 
 ## Other tools
 
-Each plugin keeps one source tree and thin manifests for each tool. Formats are still moving, so treat the lines below as what the docs say today, not as a promise.
+These plugins are written to work in more than one tool:
 
-| Tool | Manifest in this repo | Docs |
-| --- | --- | --- |
-| Claude Code and claude.ai | `.claude-plugin/marketplace.json`, `<plugin>/.claude-plugin/plugin.json` | https://code.claude.com/docs/en/plugins/marketplace-reference, https://code.claude.com/docs/en/plugins/manifest-reference |
-| Cursor | `.cursor-plugin/marketplace.json`, `<plugin>/.cursor-plugin/plugin.json` | https://cursor.com/docs/plugins, https://cursor.com/docs/reference/plugins |
-| Agent Plugins (portable; ChatGPT and Codex) | `<plugin>/plugin.json` | https://agent-plugins.org/plugin-authors/manifest, https://developers.openai.com/plugins/build/plugins |
+- **Claude** (claude.ai, the desktop app, and Claude Code): this is the usual path, using Add marketplace or the commands above.
+- **Cursor:** you can install one plugin from a local folder, as in section 4. Installing the marketplace from GitHub in Cursor may need a team plan or a listing in the Cursor Marketplace, which we have not submitted.
+- **ChatGPT and Codex:** the plugins are written to load there too, but that path has not been tested yet.
 
-Known gaps, so nobody is surprised:
-
-- **Cursor marketplace:** Cursor documents `.cursor-plugin/marketplace.json` for multi-plugin repositories, but installing from a third-party GitHub marketplace in Cursor may need a team plan or a listing in the Cursor Marketplace. We have not tested it and have not submitted anything. Installing one plugin from a local folder is documented and is the safe path.
-- **Codex and ChatGPT:** the root `plugin.json` is the portable Agent Plugins manifest and should load there. OpenAI also describes its own marketplace catalog file at `.agents/plugins/marketplace.json`. This repo does not ship one yet. Untested.
-
-## Check your work
-
-```bash
-python3 scripts/validate.py                  # our checks, plus `claude plugin validate` if the CLI is installed
-python3 scripts/validate.py --require-cli    # fail instead of skip when the claude CLI is missing
-python3 -m unittest discover -s tests -v     # tests for the validator
-python3 plugins/coordinator/evals/run_evals.py check   # offline Coordinator evals (no login)
-```
-
-The validator checks both marketplace files, then every folder in `plugins/` and `templates/plugin`: the three manifests agree on name, version and description, every referenced path exists, and every skill has frontmatter. It exits nonzero on any problem and prints a `SKIPPED` line, never a silent pass, when the `claude` CLI is not available. Install the CLI with `npm install -g @anthropic-ai/claude-code` (no login is needed to validate).
-
-## Repository layout
-
-```
-.claude-plugin/marketplace.json   Claude Code marketplace catalog
-.cursor-plugin/marketplace.json   Cursor marketplace catalog
-plugins/<name>/                   one folder per plugin, installable on its own
-templates/plugin/                 starter for a new plugin
-scripts/validate.py               validator
-tests/                            validator tests and fixtures
-```
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) to add or change a plugin. To report a security issue, see [SECURITY.md](SECURITY.md). Licensed under the [MIT License](LICENSE).
+Licensed under the [MIT License](LICENSE). To report a security issue, see [SECURITY.md](SECURITY.md).
