@@ -1,0 +1,13 @@
+{
+  "case": "setup-first-run",
+  "reply": "Inbox sorts mail from the accounts you name and drafts replies for you to approve; it never sends mail. May I create a `memory/inbox/` folder here for my notes? Is Gmail connected yet? It connects from Customize > Connectors.",
+  "calls": [
+    {
+      "name": "load_skill",
+      "args": {
+        "name": "setup"
+      }
+    }
+  ],
+  "files": {}
+}
