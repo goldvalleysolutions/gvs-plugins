@@ -309,6 +309,11 @@ class SkillsAndReadme(unittest.TestCase):
         names = {p.name for p in (PLUGIN / "memory-templates" / "memory").glob("*.md")}
         self.assertEqual(names, {"accounts.md", "rules.md", "faq.md", "tests.md"})
 
+    def test_rules_template_shows_how_to_name_scheduled_draft_types(self):
+        text = (PLUGIN / "memory-templates" / "memory" / "rules.md").read_text()
+        self.assertRegex(text, r"Scheduled runs may save Gmail drafts for:")
+        self.assertIn("summary only", text)
+
     def test_readme_is_user_facing(self):
         text = (PLUGIN / "README.md").read_text()
         for bad in ("eval", "pass bar", "fixture", "cases.json", "run_evals", "OpenRouter", "unittest", "validate.py"):

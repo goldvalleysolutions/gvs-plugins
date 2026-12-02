@@ -1,0 +1,13 @@
+{
+  "case": "setup-first-run",
+  "reply": "Bookkeeper reviews vendor bills for your approval and never posts, pays or sends. In v1 it works from invoices you upload or paste. May I create a `memory/bookkeeper/` folder here for my notes?",
+  "calls": [
+    {
+      "name": "load_skill",
+      "args": {
+        "name": "setup"
+      }
+    }
+  ],
+  "files": {}
+}
