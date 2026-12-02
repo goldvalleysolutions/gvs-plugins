@@ -9,7 +9,7 @@ Read `memory/librarian/index.md` and `memory/librarian/rules.md` first, and know
 
 ## The list (any plan, by hand)
 
-List every document in `index.md` whose last-updated date is more than a year before today, oldest first, with its title, location and date. Put documents whose date is `unknown` in a separate list and say their age is unknown. If none, say "none". Do not guess a date. The user can ask for this list by hand at any time on any plan, including Free.
+The stale list uses the date written in each document, and undated files go in "age unknown". No file-date fallback. List every document in `index.md` whose written last-updated date is more than a year before today, oldest first, with its title, location and date. Put undated files in a separate "age unknown" list. If none, say "none". Do not guess a date. The user can ask for this list by hand at any time on any plan, including Free.
 
 ## Scheduling it (Pro or higher)
 

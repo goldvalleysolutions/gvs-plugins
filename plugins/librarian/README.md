@@ -15,7 +15,7 @@ Answers from your own manuals, policies and procedures, on personal Claude (Free
 | "How often do we service the filter?" (two documents differ) | Both passages with their documents and dates. It does not pick a winner; you tell it which to follow. |
 | "Update the policy: ..." | Makes the smallest change in your own document and reads it back. |
 | "Add a rule: when the handbook and a manual disagree, ask me." | Saved to your notes. This is how you teach it: by chat. |
-| "Which documents are out of date?" | Documents last updated more than a year ago, oldest first. |
+| "Which documents are out of date?" | The stale list uses the date written in each document, and undated files go in "age unknown". No file-date fallback. |
 | "Run the Librarian self-test." | Sample questions answered from your documents, showing the source, which you mark right or wrong. |
 
 ## What it will not do
@@ -29,7 +29,7 @@ Answers from your own manuals, policies and procedures, on personal Claude (Free
 
 ## Plans
 
-Works on Claude Free. Librarian reads files in your working folder and needs no custom connector. A scheduled reminder to review old documents needs Pro or higher; on Free you ask for the list by hand.
+Works on Claude Free. Librarian reads files in your working folder and needs no custom connector. Works with text and Markdown files; for PDF or Word, save a copy as text. A scheduled reminder to review old documents needs Pro or higher; on Free you ask for the list by hand.
 
 ## Where your notes live
 

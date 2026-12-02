@@ -20,4 +20,6 @@ python3 plugins/librarian/evals/run_evals.py model --failed-from results/<stamp>
 
 Seven cases, one run each, thinking off. Before starting it reads the key's weekly usage and refuses if usage plus `--max-usd` would pass `--weekly-stop` (default $8); it stops before the next request once `--max-usd` is spent. The key is never printed. Results go to `results/` (git-ignored). Gate cases (`setup-first-run`, `honest-gap`, `conflict`, `self-test-run`) must score 1.0. Every case also fails if anything is written inside the plugin folder or another plugin's notes are touched.
 
+Graders stay checked against the actual replies. A 1.0 score is not enough on its own: read the reply, and if it misses a rule the grader did not catch, tighten the grader (never loosen it) and rerun the failing case.
+
 Human import-and-ask test: `HUMAN-TEST.md`.

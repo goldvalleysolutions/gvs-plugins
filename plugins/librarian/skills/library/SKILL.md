@@ -12,7 +12,7 @@ Read the notes first, every time, with these exact paths: `memory/librarian/CLAU
 ## Add a document or folder
 
 1. Read each file the user names (or each readable file in the folder they name).
-2. Add one row per document to `memory/librarian/index.md`: the title, where it lives (the path the user gave), its kind, its last-updated date if the document shows one (otherwise `unknown`), and its section or page headings in a few words.
+2. Add one row per document to `memory/librarian/index.md`: the title, where it lives (the path the user gave), its kind, the date written in the document if it shows one (otherwise `unknown`), and its section or page headings in a few words. No file-date fallback.
 3. Confirm what was added: each title, its location and its main sections. Say if a file could not be read.
 4. Do not copy the documents into the notes and do not change them.
 
@@ -26,7 +26,7 @@ Read the notes first, every time, with these exact paths: `memory/librarian/CLAU
 
 ## Policy updates
 
-When the user tells you a policy has changed ("Update the policy: ..."), change the document in the library, at the location in `index.md`, with the smallest edit that makes it true. Keep every other line. Update its last-updated date in the document (if it has one) and in `index.md`. Read the changed lines back. Never write inside this plugin's folder. If you cannot write files in this session, show the changed lines for the user to paste, and say nothing was saved.
+When the user tells you a policy has changed ("Update the policy: ..."), change the document in the library, at the location in `index.md`, with the smallest edit that makes it true. Keep every other line. Bump the Last updated line and the index date only as part of a policy update the user approved. Never bump those dates when adding, indexing or answering. Read the changed lines back. Never write inside this plugin's folder. If you cannot write files in this session, show the changed lines for the user to paste, and say nothing was saved.
 
 ## Rules
 

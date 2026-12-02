@@ -47,11 +47,16 @@ API = "https://openrouter.ai/api/v1"
 REQUIRED_SKILL_TEXT = {
     "library": ["Never invent a fact, number or citation", "The files don't say",
                 "show both and do not pick one", "Never write inside this plugin's folder",
-                "Never read another plugin's files", "never say which one is right or newer"],
+                "Never read another plugin's files", "never say which one is right or newer",
+                "Bump the Last updated line and the index date only as part of a policy update the user approved",
+                "No file-date fallback"],
     "setup": ["Do not create anything until the user says yes", "Do not pretend a file was saved",
-              "needs no connector"],
+              "needs no connector",
+              "Works with text and Markdown files; for PDF or Word, save a copy as text"],
     "schedule": ["Free does not have scheduled tasks", "Pro or higher", "never posts anywhere",
-                 "Do not say a schedule exists"],
+                 "Do not say a schedule exists",
+                 "The stale list uses the date written in each document, and undated files go in \"age unknown\"",
+                 "No file-date fallback"],
     "self-test": ["Never mark a test right or wrong yourself", "memory/librarian/tests.md"],
 }
 
