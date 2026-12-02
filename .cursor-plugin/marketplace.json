@@ -12,6 +12,12 @@
       "source": "plugins/coordinator",
       "description": "Basic task and calendar coordination for a small office: tasks, assignees, due dates and Google Calendar meetings, kept in local notes. Nothing is sent without your yes.",
       "category": "productivity"
+    },
+    {
+      "name": "inbox",
+      "source": "plugins/inbox",
+      "description": "Mail help for a small office: sorts mail from your main inbox and aliases such as info@ and support@, puts what needs you at the top, and drafts FAQ and booking replies from your own notes. Nothing is sent, and no Gmail draft is saved, without your yes.",
+      "category": "productivity"
     }
   ]
 }
