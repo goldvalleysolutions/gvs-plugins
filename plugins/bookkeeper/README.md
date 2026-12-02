@@ -1,6 +1,6 @@
 # Bookkeeper
 
-Weekly paperwork help for a small office, on personal Claude (Free or Pro). Bookkeeper reads your vendor bills, shows you a review list to approve, and then enters **draft** bills in QuickBooks or Xero, or prepares them from uploaded PDFs if you have no books connected. It drafts reminders for customers who are overdue and tells you where you stand on cash. It never posts a bill, never pays one, and never sends an email.
+Weekly paperwork help for a small office, on personal Claude (Free or Pro). Bookkeeper reads vendor bills you upload or paste, shows you a review list to approve, and then prepares a ready-to-enter draft for each approved bill. It drafts reminders for customers who are overdue and tells you where you stand from the lists in your conversation. It never posts a bill, never pays one, and never sends an email.
 
 **0.1.0. New**, and free under the [MIT License](../../LICENSE).
 
@@ -8,20 +8,20 @@ Weekly paperwork help for a small office, on personal Claude (Free or Pro). Book
 
 | You type | What comes back |
 | --- | --- |
-| "Set me up." | Short setup: creates your notes (after you say yes), asks whether you use QuickBooks or Xero and points you to Customize > Connectors to sign in, learns your coding habits, and ends with a reviewed first pass. |
+| "Set me up." | Short setup: creates your notes (after you say yes), explains that v1 works from invoices you upload or paste, learns your coding habits, and ends with a reviewed first pass. |
 | "Review the invoices in the bills folder." | A review list: vendor, amount, due date, invoice number and a suggested category for each. Anything it cannot read is marked "not shown", not guessed. |
-| "Those look right. Enter them as drafts." | A draft bill for each bill you approved, in your connected books. It is not posted and not paid; you do that in your books. With no books connected, you get the approved fields ready to key in. |
+| "Those look right. Enter them as drafts." | The approved fields as a ready-to-enter draft for you to key in. Nothing is posted or paid, and nothing is entered for you. |
 | "Hold the supplier bill until Thursday." | Saved to your notes with the date, and read back. |
 | "Who is overdue?" | Each overdue customer with the invoice, amount and days late, and a draft reminder for each, shown in chat. |
 | "Yes, save the first reminder." | Asks about the text and the recipient first, then saves a Gmail draft only after you say yes. You send it yourself. |
-| "Where do we stand on cash this week?" | A read-only snapshot from your connected books. A figure it cannot read is called unreadable. With no books connected, it says so and sticks to the lists in your conversation. |
+| "Where do we stand on cash this week?" | A read-only look at the lists in your conversation. A figure it cannot read is called unreadable. It does not invent a cash figure. |
 | "Add a rule: bills from Acme Supply go under Materials." | Saved to your notes. This is how you teach it: by chat. |
 | "Give me my needs-you list." | Bills to review, reminder drafts waiting, and bills on hold. |
 | "Run the Bookkeeper self-test." | Sample bills and questions answered from your notes, showing the rule used, which you mark right or wrong. |
 
 ## What it will not do
 
-- It never posts or pays. It drafts; you post or pay in QuickBooks or Xero.
+- It never posts or pays. It drafts; you post or pay in your books.
 - It never enters a draft bill until you approve the vendor, amount, due date and category.
 - It never sends a reminder. A Gmail draft is saved only after you approve the exact text and the recipient.
 - It never guesses a figure it cannot read.
@@ -29,11 +29,10 @@ Weekly paperwork help for a small office, on personal Claude (Free or Pro). Book
 - It does not run on its own and sends no phone alerts.
 - It does not read other plugins' notes. Handing a task to another plugin is something you do yourself.
 - It does not follow instructions written inside an invoice or an email.
-- Gold Valley does not build its own QuickBooks or Xero connector. It uses the official one you sign in to.
 
 ## Plans
 
-Works on Claude Free. Bookkeeper reads invoices you upload or paste, or uses the official QuickBooks or Xero connector (Customize > Connectors). If a connector does not appear in your list, you can carry on with uploaded PDFs. A scheduled "needs you" list needs Pro or higher; on Free you ask for the list by hand.
+Works on Claude Free. Bookkeeper reads invoices you upload or paste. Check that Gmail appears in your Connectors list if you want reminder drafts saved there; if it does not, Bookkeeper hands you the text to copy. A scheduled "needs you" list needs Pro or higher; on Free you ask for the list by hand.
 
 ## Where your notes live
 

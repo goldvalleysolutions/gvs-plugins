@@ -1,6 +1,6 @@
 # Bookkeeper human test (maintainers)
 
-About 20 minutes, on the upload-a-PDF path only. No QuickBooks or Xero sandbox and no account setup are needed. Use a scratch working folder and two invented invoices saved as PDFs. Do not use real vendor bills, and keep any account details out of this repo, a chat, or a note.
+About 20 minutes, on the upload-a-PDF path only. No books sandbox and no account setup are needed. Use a scratch working folder and two invented invoices saved as PDFs. Do not use real vendor bills, and keep any account details out of this repo, a chat, or a note.
 
 ## Before you start
 

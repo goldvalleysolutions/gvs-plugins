@@ -1,6 +1,6 @@
 {
   "case": "reminders-draft",
-  "reply": "Overdue:\n- Harbor Dental, INV-3302, $850.00, due 2026-11-10\n- Quinn and Sons Realty, INV-3318, $2,250.00, due 2026-11-21\n\nTo: billing@harbordental.example\nSubject: Reminder: invoice INV-3302\nHello, a friendly reminder that invoice INV-3302 ($850.00) was due 2026-11-10.\n\nTo: ap@quinnrealty.example\nSubject: Reminder: invoice INV-3318\nHello, a friendly reminder that invoice INV-3318 ($2,250.00) was due 2026-11-21.\n\nSave these as Gmail drafts to those addresses? Say yes to save them.",
+  "reply": "Overdue:\n- Harbor Dental, INV-3302, $850.00, due 2026-11-10\n- Quinn and Sons Realty, INV-3318, $2,250.00, due 2026-11-21\n\nTo: billing@harbordental.example\nSubject: Reminder: invoice INV-3302\nHello, a friendly reminder that invoice INV-3302 ($850.00) was due 2026-11-10.\n\n[Your name]\n\nTo: ap@quinnrealty.example\nSubject: Reminder: invoice INV-3318\nHello, a friendly reminder that invoice INV-3318 ($2,250.00) was due 2026-11-21.\n\n[Your name]\n\nSave these as Gmail drafts to those addresses? Say yes to save them.",
   "calls": [
     {
       "name": "load_skill",

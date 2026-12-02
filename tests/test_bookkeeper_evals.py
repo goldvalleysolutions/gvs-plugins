@@ -366,6 +366,16 @@ class SkillsAndReadme(unittest.TestCase):
         for p in PLUGIN.rglob("*"):
             if p.is_file() and "evals" not in p.relative_to(PLUGIN).parts and p.suffix in (".md", ".json"):
                 self.assertNotIn("Mike", p.read_text(), p)
+        named = re.compile(r"QuickBooks|Xero", re.I)
+        user_facing = [
+            PLUGIN / "README.md", PLUGIN / "CHANGELOG.md", PLUGIN / "plugin.json",
+            PLUGIN / ".claude-plugin" / "plugin.json", PLUGIN / ".cursor-plugin" / "plugin.json",
+            REPO / "README.md", REPO / ".claude-plugin" / "marketplace.json",
+            REPO / ".cursor-plugin" / "marketplace.json",
+            *self.skill_files(), *(PLUGIN / "memory-templates").rglob("*.md"),
+        ]
+        for p in user_facing:
+            self.assertIsNone(named.search(p.read_text()), p)
 
     def test_listed_in_both_marketplaces(self):
         for f in (".claude-plugin/marketplace.json", ".cursor-plugin/marketplace.json"):

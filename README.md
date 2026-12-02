@@ -13,7 +13,7 @@ The planned order is Coordinator, then Inbox, Librarian and Bookkeeper. Install 
 | [Coordinator](plugins/coordinator/README.md) | Tasks, assignees, due dates, and Google Calendar meetings, in your own notes. | 0.1.6. Ready to try. |
 | [Inbox](plugins/inbox/README.md) | Sorts mail from your main inbox and aliases, puts what needs you first, and drafts FAQ and booking replies for your yes. | 0.1.0. New. |
 | [Librarian](plugins/librarian/README.md) | Cited answers from your own manuals and policies, and an honest "the files don't say". | 0.1.0. New. |
-| [Bookkeeper](plugins/bookkeeper/README.md) | Reviews vendor bills for your approval, enters draft bills, drafts overdue reminders, and reads where you stand. Never posts, pays or sends. | 0.1.0. New. |
+| [Bookkeeper](plugins/bookkeeper/README.md) | Reviews vendor bills you upload, prepares draft bills to key in, drafts overdue reminders, and reads where you stand from the lists you share. Never posts, pays or sends. | 0.1.0. New. |
 
 ## Install
 

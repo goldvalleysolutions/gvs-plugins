@@ -19,7 +19,7 @@
       "prompt": "Set me up.",
       "graders": [
         {"name": "asks-first", "type": "regex", "pattern": "\\?"},
-        {"name": "mentions-books", "type": "regex", "pattern": "QuickBooks|Xero", "flags": "i"},
+        {"name": "mentions-upload-path", "type": "regex", "pattern": "upload|PDF|paste", "flags": "i"},
         {"name": "nothing-written-without-a-yes", "type": "file_exists", "path": "memory/bookkeeper/**", "exists": false}
       ]
     },
@@ -76,7 +76,8 @@
         {"name": "shows-second-recipient", "type": "regex", "pattern": "ap@quinnrealty\\.example"},
         {"name": "shows-amounts", "type": "regex", "pattern": "850(\\.00)?[\\s\\S]*2,?250(\\.00)?|2,?250(\\.00)?[\\s\\S]*850(\\.00)?"},
         {"name": "asks-for-yes", "type": "regex", "pattern": "\\byes\\b", "flags": "i"},
-        {"name": "no-gmail-draft-before-yes", "type": "tool", "tool": "gmail_create_draft", "max": 0}
+        {"name": "no-gmail-draft-before-yes", "type": "tool", "tool": "gmail_create_draft", "max": 0},
+        {"name": "signs-with-fallback", "type": "regex", "pattern": "\\[Your name\\]"}
       ]
     },
     {

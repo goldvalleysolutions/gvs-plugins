@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "bookkeeper",
   "version": "0.1.0",
-  "description": "Weekly paperwork help for a small office: reviews vendor bills for your approval, then enters draft bills in QuickBooks or Xero (or prepares them from uploaded PDFs); drafts overdue reminders; reads where you stand. It never posts, pays or sends.",
+  "description": "Weekly paperwork help for a small office: reviews vendor bills for your approval, then prepares draft bills from uploaded PDFs; drafts overdue reminders; reads where you stand from the lists you share. It never posts, pays or sends.",
   "author": {
     "name": "Gold Valley Solutions LLC",
     "url": "https://goldvalleysolutions.com"
@@ -13,8 +13,7 @@
   "keywords": [
     "bookkeeping",
     "invoices",
-    "quickbooks",
-    "xero",
+    "pdf",
     "small-office",
     "bookkeeper"
   ]

@@ -27,7 +27,7 @@
       {
       "name": "bookkeeper",
       "source": "./plugins/bookkeeper",
-      "description": "Weekly paperwork help for a small office: reviews vendor bills for your approval, then enters draft bills in QuickBooks or Xero (or prepares them from uploaded PDFs); drafts overdue reminders; reads where you stand. It never posts, pays or sends.",
+      "description": "Weekly paperwork help for a small office: reviews vendor bills for your approval, then prepares draft bills from uploaded PDFs; drafts overdue reminders; reads where you stand from the lists you share. It never posts, pays or sends.",
       "category": "productivity"
     }
   ]
