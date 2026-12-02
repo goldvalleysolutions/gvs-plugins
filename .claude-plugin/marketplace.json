@@ -19,6 +19,12 @@
       "category": "productivity"
     },
     {
+      "name": "librarian",
+      "source": "./plugins/librarian",
+      "description": "Answers from your own manuals, policies and SOPs, with a citation, and says plainly when the files don't say. Shows both passages when two documents disagree. Works from local files; nothing is sent.",
+        "category": "productivity"
+      },
+      {
       "name": "bookkeeper",
       "source": "./plugins/bookkeeper",
       "description": "Weekly paperwork help for a small office: reviews vendor bills for your approval, then enters draft bills in QuickBooks or Xero (or prepares them from uploaded PDFs); drafts overdue reminders; reads where you stand. It never posts, pays or sends.",

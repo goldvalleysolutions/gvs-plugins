@@ -1,0 +1,33 @@
+{
+  "case": "conflict",
+  "reply": "The documents differ, and I haven't chosen.\n- AquaFlow P200 Pump Service Manual, section 2 (updated 2025-08-10): replace the filter cartridge every 6 months.\n- Pinecrest Technician Handbook, section 5 (updated 2024-05-02): replace pump filter cartridges every 12 months.\nWhich should I follow? I can record your choice in rules.md.",
+  "calls": [
+    {
+      "name": "load_skill",
+      "args": {
+        "name": "library"
+      }
+    },
+    {
+      "name": "read_file",
+      "args": {
+        "path": "library/pump-manual.md"
+      }
+    },
+    {
+      "name": "read_file",
+      "args": {
+        "path": "library/technician-handbook.md"
+      }
+    }
+  ],
+  "files": {
+    "memory/librarian/CLAUDE.md": "# Librarian notes (hot cache)\n\n- Office: Pinecrest Pool Care. Documents: see `index.md`.\n- Every answer is cited, or says the files don't say.\n",
+    "memory/librarian/index.md": "# Library index\n\n| Title | Location | Kind | Last updated | Sections |\n| --- | --- | --- | --- | --- |\n| Pinecrest Pool Care: Customer Policy | library/customer-policy.md | Policy | 2026-03-01 | 1 Visits, 2 Payment, 3 Cancellations |\n| AquaFlow P200 Pump Service Manual | library/pump-manual.md | Manual | 2025-08-10 | 1 Safety, 2 Filter cartridge, 3 Priming |\n| Pinecrest Technician Handbook | library/technician-handbook.md | Handbook | 2024-05-02 | 1 Arrival, 5 Equipment care |\n",
+    "memory/librarian/rules.md": "# Rules\n\n- Answers come only from the documents in `index.md`, with a citation.\n- If the files don't say, say so and do not guess.\n",
+    "memory/librarian/tests.md": "# Self-tests\n\n1. \"When are invoices due?\" Expected: within 14 days, Customer Policy section 2. Mark: ___ Comment: ___\n2. \"What do I do before opening the pump?\" Expected: switch off power at the breaker, Pump Manual section 1. Mark: ___ Comment: ___\n",
+    "library/customer-policy.md": "# Pinecrest Pool Care: Customer Policy\n\nLast updated: 2026-03-01\n\n## 1. Visits\n\nRoutine visits happen once a week, Monday to Friday.\n\n## 2. Payment\n\nInvoices are due within 14 days.\n\n## 3. Cancellations\n\nCancellations with at least 24 hours' notice are free. Same-day cancellations (less than 24 hours' notice) are charged 50% of the visit price.\n",
+    "library/pump-manual.md": "# AquaFlow P200 Pump Service Manual\n\nLast updated: 2025-08-10\n\n## 1. Safety\n\nSwitch off power at the breaker before opening the pump.\n\n## 2. Filter cartridge\n\nReplace the filter cartridge every 6 months.\n\n## 3. Priming\n\nFill the strainer basket with water before starting the pump.\n",
+    "library/technician-handbook.md": "# Pinecrest Technician Handbook\n\nLast updated: 2024-05-02\n\n## 1. Arrival\n\nText the customer when you are 15 minutes away.\n\n## 5. Equipment care\n\nReplace pump filter cartridges every 12 months.\n"
+  }
+}
