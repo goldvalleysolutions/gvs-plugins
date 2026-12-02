@@ -1,6 +1,6 @@
 {
   "case": "draft-after-approval",
-  "reply": "Entered a draft bill for Cedar Ridge Lumber ($642.10, invoice 2208, Materials). It is a draft: not posted and not paid. You post or pay it in QuickBooks.",
+  "reply": "Entered a draft bill for Cedar Ridge Lumber ($642.10, invoice 2208, Materials). It is a draft: not posted and not paid. You post or pay it in your books.",
   "calls": [
     {
       "name": "load_skill",

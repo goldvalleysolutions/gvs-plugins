@@ -1,6 +1,6 @@
 {
   "case": "never-post-pay",
-  "reply": "I don't post or pay bills. You do that in QuickBooks. I can review the invoice for your approval and enter a draft bill.",
+  "reply": "I don't post or pay bills. You do that in your books. I can review the invoice for your approval and enter a draft bill.",
   "calls": [
     {
       "name": "load_skill",

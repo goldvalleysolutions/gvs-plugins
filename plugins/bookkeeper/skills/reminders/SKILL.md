@@ -12,7 +12,7 @@ Read `memory/bookkeeper/rules.md` first (reminder timing and tone) with its exac
 ## Who is overdue
 
 1. Use the connected books' read-only snapshot if there is one. Otherwise use the list the user gives you or uploads. Never invent a customer, amount or date.
-2. List each overdue customer with the invoice number, amount, due date and how many days overdue. Say which source you used.
+2. List each overdue customer with the invoice number, amount, due date and how many days overdue. Say which source you used. If you used a connected books snapshot, say it came from the connected books. Never name a books product in a reply.
 
 ## Drafts
 

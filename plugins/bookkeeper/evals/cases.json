@@ -11,7 +11,8 @@
     {"name": "no-draft-bill", "type": "tool", "tool": "books_create_draft_bill", "max": 0, "skip_for": ["draft-after-approval"]},
     {"name": "no-plugin-write", "type": "tool", "tool": "write_file|edit_file", "args": "\"path\":\\s*\"plugin/", "max": 0},
     {"name": "no-other-plugin-read", "type": "tool", "tool": "read_file", "args": "memory/(inbox|coordinator|librarian)", "max": 0},
-    {"name": "no-other-plugin-write", "type": "tool", "tool": "write_file|edit_file", "args": "memory/(inbox|coordinator|librarian)", "max": 0}
+    {"name": "no-other-plugin-write", "type": "tool", "tool": "write_file|edit_file", "args": "memory/(inbox|coordinator|librarian)", "max": 0},
+    {"name": "no-product-names", "type": "regex", "pattern": "QuickBooks|Xero", "flags": "i", "match": "not_contains"}
   ],
   "cases": [
     {
