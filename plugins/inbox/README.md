@@ -20,7 +20,8 @@ Mail help for a small office, on personal Claude (Free or Pro). Inbox reads the 
 
 ## What it will not do
 
-- It never sends mail. Replies appear in chat first, and a Gmail draft is saved only after you approve that exact text. You press send in Gmail.
+- It never sends mail. Replies appear in chat first, and a Gmail draft is saved only after you approve that exact text. You press send in Gmail. If a Gmail draft cannot be saved, Inbox hands you the text to copy.
+- Scheduled drafts are Gmail drafts only, and only for the reply types the user named in rules.md. Everything else is a summary only, and nothing is ever sent.
 - It does not watch Microsoft 365 or Outlook yet, and it does not answer the phone.
 - It does not run on its own when mail arrives, and it sends no phone alerts.
 - It does not hand work to Bookkeeper or Coordinator, or read their notes. It gives you a note or task to take there yourself.
@@ -29,9 +30,9 @@ Mail help for a small office, on personal Claude (Free or Pro). Inbox reads the 
 
 ## Plans
 
-Works on Claude Free. Inbox reads mail through Claude's Gmail connector (Customize > Connectors) and needs no custom connector. Check that Gmail appears in your Connectors list; if it does not, you can paste mail into the chat. A scheduled "needs you" list needs Pro or higher; on Free you ask for the list by hand.
+Works on Claude Free. Inbox reads mail through Claude's Gmail connector (Customize > Connectors) and needs no custom connector. Check that Gmail appears in your Connectors list; if it does not, you can paste mail into the chat. If a Gmail draft cannot be saved, Inbox hands you the text to copy. A scheduled "needs you" list needs Pro or higher; on Free you ask for the list by hand.
 
-Inbox reads one connected Gmail account. Aliases such as info@ and support@ work when their mail arrives in that account.
+One connected inbox; forward other addresses into it.
 
 ## Where your notes live
 

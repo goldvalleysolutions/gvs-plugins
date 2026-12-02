@@ -51,7 +51,9 @@ REQUIRED_SKILL_TEXT = {
              "Never guess"],
     "setup": ["Do not create anything until the user says yes", "never guess that a message came from a form",
               "Do not pretend a file was saved"],
-    "schedule": ["Free does not have scheduled tasks", "Pro or higher", "It never sends mail and never posts anywhere",
+    "schedule": ["Free does not have scheduled tasks", "Pro or higher",
+                 "Scheduled drafts are Gmail drafts only, and only for the reply types the user named in rules.md",
+                 "Everything else is a summary only, and nothing is ever sent",
                  "Do not say a schedule exists"],
     "self-test": ["Never mark a test right or wrong yourself", "memory/inbox/tests.md"],
 }

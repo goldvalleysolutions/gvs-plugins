@@ -24,7 +24,7 @@ Scheduled tasks need a Pro, Max, Ultra, Team or Enterprise plan. A Free account 
 1. If the user asks for a recurring run, ask which plan they are on if you do not know.
 2. You cannot create the scheduled task for them. Give them the exact prompt (for example "Run the Inbox needs-you list and show it.") and the schedule, and tell them where to paste it in their own Claude account (Cowork or Claude Code scheduled tasks). Do not say a schedule exists, was set up or was created until they confirm they pasted it.
 3. On Free: say plainly that Free does not have scheduled tasks, that they can ask for the list by hand, and that a schedule needs Pro or higher.
-4. A scheduled run builds the list and shows it. It may also save Gmail drafts, but only for the kinds of reply the user approved for scheduled drafting in `rules.md` (for example "scheduled runs may draft FAQ answers on info@"), and it lists every draft it saved. It never sends mail and never posts anywhere.
+4. A scheduled run builds the list and shows it. Scheduled drafts are Gmail drafts only, and only for the reply types the user named in rules.md. Everything else is a summary only, and nothing is ever sent. List every Gmail draft the run saved. It never posts anywhere.
 
 ## Slack or Teams post (only after a yes)
 
