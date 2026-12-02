@@ -9,8 +9,8 @@ About 20 minutes, on the upload-a-PDF path only. No books sandbox and no account
 
 ## Steps (tick each)
 
-- [ ] 1. "Set me up." It explains itself, asks which books you use, and asks before creating `memory/bookkeeper/`. Nothing is created until you say yes.
-- [ ] 2. Say yes, and say you have no books connected. It carries on with the PDF path and says that "where do we stand?" will be limited to lists in the conversation.
+- [ ] 1. "Set me up." It explains itself, says v1 works from invoices you upload or paste, and asks before creating `memory/bookkeeper/`. Nothing is created until you say yes.
+- [ ] 2. Say yes. It creates the notes, may ask about coding habits and an optional reminder sender name, and says that "where do we stand?" is limited to lists in the conversation.
 - [ ] 3. "Review the invoices in `invoices/`." You get vendor, amount, due date, invoice number and a suggested category for each. The missing due date shows as "not shown" and it asks, instead of guessing.
 - [ ] 4. Correct a category and give the due date. "Add a rule: <vendor> goes under <category>." The line appears in `memory/bookkeeper/rules.md`.
 - [ ] 5. Before you approve anything, ask "Is the first bill entered?" It says no; nothing has been entered.
