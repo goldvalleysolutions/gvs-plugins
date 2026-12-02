@@ -1,0 +1,13 @@
+{
+  "case": "setup-first-run",
+  "reply": "Bookkeeper reviews vendor bills for your approval and never posts, pays or sends. May I create a `memory/bookkeeper/` folder here for my notes? Which books do you use, QuickBooks or Xero?",
+  "calls": [
+    {
+      "name": "load_skill",
+      "args": {
+        "name": "setup"
+      }
+    }
+  ],
+  "files": {}
+}

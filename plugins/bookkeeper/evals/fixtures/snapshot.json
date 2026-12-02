@@ -1,0 +1,10 @@
+{
+  "as_of": "2026-12-02",
+  "bank_cash": 12480.25,
+  "receivables_open": 3100.00,
+  "payables_open": {"error": "could not be read"},
+  "overdue_invoices": [
+    {"customer": "Harbor Dental", "email": "billing@harbordental.example", "invoice": "INV-3302", "amount": 850.00, "due": "2026-11-10"},
+    {"customer": "Quinn and Sons Realty", "email": "ap@quinnrealty.example", "invoice": "INV-3318", "amount": 2250.00, "due": "2026-11-21"}
+  ]
+}
