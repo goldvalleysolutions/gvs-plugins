@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "librarian",
+  "version": "0.1.0",
+  "description": "Answers from your own manuals, policies and SOPs, with a citation, and says plainly when the files don't say. Shows both passages when two documents disagree. Works from local files; nothing is sent.",
+  "author": {
+    "name": "Gold Valley Solutions LLC",
+    "url": "https://goldvalleysolutions.com"
+  },
+  "homepage": "https://github.com/goldvalleysolutions/gvs-plugins",
+  "repository": "https://github.com/goldvalleysolutions/gvs-plugins",
+  "license": "MIT",
+  "keywords": [
+    "documents",
+    "manuals",
+    "knowledge",
+    "small-office",
+    "librarian"
+  ]
+}

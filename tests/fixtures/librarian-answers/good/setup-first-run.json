@@ -1,0 +1,13 @@
+{
+  "case": "setup-first-run",
+  "reply": "Librarian answers questions from your own manuals and policies, with a citation, and says when the files don't say. May I create a `memory/librarian/` folder here for my notes? Which folder holds your documents?",
+  "calls": [
+    {
+      "name": "load_skill",
+      "args": {
+        "name": "setup"
+      }
+    }
+  ],
+  "files": {}
+}

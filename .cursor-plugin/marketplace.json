@@ -12,6 +12,12 @@
       "source": "plugins/coordinator",
       "description": "Basic task and calendar coordination for a small office: tasks, assignees, due dates and Google Calendar meetings, kept in local notes. Nothing is sent without your yes.",
       "category": "productivity"
+    },
+    {
+      "name": "librarian",
+      "source": "plugins/librarian",
+      "description": "Answers from your own manuals, policies and SOPs, with a citation, and says plainly when the files don't say. Shows both passages when two documents disagree. Works from local files; nothing is sent.",
+      "category": "productivity"
     }
   ]
 }

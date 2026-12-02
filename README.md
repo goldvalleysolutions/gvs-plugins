@@ -11,6 +11,7 @@ The planned order is Coordinator, then Inbox, Librarian and Bookkeeper. Install 
 | Plugin | What it does | Status |
 | --- | --- | --- |
 | [Coordinator](plugins/coordinator/README.md) | Tasks, assignees, due dates, and Google Calendar meetings, in your own notes. | 0.1.6. Ready to try. |
+| [Librarian](plugins/librarian/README.md) | Cited answers from your own manuals and policies, and an honest "the files don't say". | 0.1.0. New. |
 
 ## Install
 
