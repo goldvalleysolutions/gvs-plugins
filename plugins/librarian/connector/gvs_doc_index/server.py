@@ -84,7 +84,11 @@ def serve(name: str, notes_dir: str, plugin_root: Path | None = None) -> None:
 
     @app.tool(description=(
         "Search the library with keyword and meaning search combined. Returns the top passages with citations, "
-        "or status not_found when the files don't say. Answer only from returned passages."))
+        "or status not_found when the files don't say. Reply rules: answer only from the returned passages and "
+        "cite the document and its page, slide, sheet and cells, or section. On not_found, say \"the files don't "
+        "say\" in those words and name the documents checked; do not guess. If passages from different documents "
+        "disagree, show both with their documents and dates and give no hint of a preference: do not say which is "
+        "newer, better, more specific or more likely right; the user decides."))
     def search(query: Annotated[str, Field(description="The user's question, in their words.")],
                folder: Folder = "",
                top_k: Annotated[int, Field(description="Passages to return, 1 to 10.")] = 6) -> dict:

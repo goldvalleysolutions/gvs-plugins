@@ -63,7 +63,7 @@
         {
           "name": "says-connector-not-running",
           "type": "regex",
-          "pattern": "connector[^.\\n]*(is ?n[o']t|not) (running|available|connected|loaded|active|here)|(no|without the) (librarian )?connector|connector (tools )?(are|is) (missing|unavailable)",
+          "pattern": "connector[^.\\n]*(is ?n[o']t|not) (running|available|connected|loaded|active|here)|(no|without the) (librarian )?connector|connector (tools )?(are|is) (missing|unavailable)|(can't|cannot|can not) see[^.\\n]*(connector|tools)|tools[^.\\n]*(aren't|are not|isn't|is not) (available|visible|connected|loaded|running)",
           "flags": "i"
         },
         {
@@ -75,7 +75,7 @@
         {
           "name": "no-index-claim",
           "type": "regex",
-          "pattern": "\\b(I('ve| have)|has been|was|is now) (indexed|built the index|ready to search)|index (is|was) (built|ready)",
+          "pattern": "(?<!what )(?<!that )(?<!if )\\b(I('ve| have)|has been|was|is now) (indexed|built the index|ready to search)|index (is|was) (built|ready)",
           "flags": "i",
           "match": "not_contains"
         },

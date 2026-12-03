@@ -1,6 +1,6 @@
 ---
 name: library
-description: Use for any question about the user's own documents, manuals, policies, price lists or procedures. Add a document or folder to the library and confirm what was indexed, answer questions from the library with a citation, say when the files don't say, show both passages when documents disagree, re-index after files change, and write a policy update. Use when the user says "add this to the library", "what does our policy say", "what's the procedure for", "according to the manual", "do the files say", "I changed a file", "reindex", or "update the policy".
+description: Load this before calling the Librarian search, ingest, reindex or index_status tools and before answering any question about the user's own documents, manuals, policies, price lists or procedures. Add a document or folder to the library and confirm what was indexed, answer questions from the library with a citation, say when the files don't say, show both passages when documents disagree, re-index after files change, and write a policy update. Use when the user says "add this to the library", "what does our policy say", "what's the procedure for", "according to the manual", "do the files say", "I changed a file", "reindex", or "update the policy".
 ---
 
 # Library

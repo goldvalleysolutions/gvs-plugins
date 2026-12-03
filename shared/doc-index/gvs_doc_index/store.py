@@ -399,7 +399,8 @@ class Library:
                     sims[r["rowid"]] = 1.0 - float(r["distance"])
             meaning_ready = emb is not None
             if not self._answerable(db, groups, set(fts) | set(sims), sims):
-                msg = ("The files don't say. No passage matched enough of the question's key words, and no "
+                msg = ("The files don't say. Tell the user so in those words and name the documents checked; do not guess or "
+                       "add a number. No passage matched enough of the question's key words, and no "
                        "passage was a close match by meaning.")
                 if not meaning_ready:
                     msg += (" Meaning search is not ready yet (the search model is still downloading), "
@@ -434,7 +435,8 @@ class Library:
                    "search": {"keyword": True, "meaning": meaning_ready},
                    "note": ("Answer only from these passages and cite them. If they do not answer the question, "
                             "say the files don't say. If passages from different documents disagree, show both "
-                            "and do not choose.")}
+                            "with their documents and dates, and do not choose: give no hint of a preference and do not say which is newer, better, more specific or more "
+                            "likely right; the user decides.")}
             if not meaning_ready:
                 res["meaning_search"] = "not ready yet (model downloading); keyword results only"
             return res

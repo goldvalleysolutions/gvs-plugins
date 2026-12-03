@@ -292,7 +292,11 @@ def tool_specs(connector: bool = True) -> list:
                {"paths": {"type": "array", "items": {"type": "string"}, "description": "Files or folders to add."},
                 "folder": folder}, ["paths"]),
             fn("search", "Librarian connector: search the library with keyword and meaning search combined. Returns the top "
-               "passages with citations, or status not_found when the files don't say.",
+               "passages with citations, or status not_found when the files don't say. Reply rules: answer only from the returned "
+               "passages and cite the document and its page, slide, sheet and cells, or section. On not_found, say \"the files "
+               "don't say\" in those words and name the documents checked; do not guess. If passages from different documents "
+               "disagree, show both with their documents and dates and give no hint of a preference: do not say which is "
+               "newer, better, more specific or more likely right; the user decides.",
                {"query": S("The user's question, in their words."), "folder": folder,
                 "top_k": {"type": "integer", "description": "Passages to return, 1 to 10."}}, ["query"]),
             fn("reindex", "Librarian connector: re-check every added file and folder; index new or changed files, drop "
@@ -470,8 +474,10 @@ def run_case(case: dict, model: str, chat, spent: list, max_usd: float, max_turn
                 except ValueError:
                     args = {}
                 calls.append({"name": name, "args": args})
+                # A tool that was not offered does not exist: a model that invents a call to it gets an error.
+                offered = case.get("connector", True) or name not in CONNECTOR_TOOLS
                 msgs.append({"role": "tool", "tool_call_id": tc.get("id", ""), "name": name,
-                             "content": run_tool(name, args, work)})
+                             "content": run_tool(name, args, work) if offered else f"Error: no tool named {name}."})
         files = snapshot(work)
     finally:
         shutil.rmtree(work, ignore_errors=True)

@@ -343,6 +343,18 @@ class Harness(unittest.TestCase):
         rec = self.mod.run_case(self.cases["setup-first-run"], "test/model", chat, [0.0], 1.0)
         self.assertEqual(rec["files"], {})
 
+    def test_a_connector_tool_that_was_not_offered_does_not_run(self):
+        seen = []
+
+        def chat(body):
+            seen.append(body)
+            if len(seen) == 1:
+                return {"usage": {}, "choices": [{"message": {"role": "assistant", **self.call("index_status")}}]}
+            return {"usage": {}, "choices": [{"message": {"role": "assistant", "content": "ok"}}]}
+        self.mod.run_case(self.cases["setup-first-run"], "test/model", chat, [0.0], 1.0)
+        tool_msg = [m for m in seen[1]["messages"] if m["role"] == "tool"][0]
+        self.assertIn("no tool named index_status", tool_msg["content"])
+
     def test_requests_turn_thinking_off(self):
         seen = []
 
