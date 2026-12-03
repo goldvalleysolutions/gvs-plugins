@@ -17,6 +17,10 @@ Thanks for helping. This repository is a plugin marketplace; every change goes t
 5. Give the plugin a README (install, setup, what it does, what it will not do) and a CHANGELOG. Use semantic versions.
 6. Run the checks below.
 
+## The shared document index
+
+`shared/doc-index/` is the local document index (an MCP server over stdio, Python, run with `uv`) that a plugin can bundle. A plugin is installed as its own folder, so each plugin that uses it carries a copy under `plugins/<name>/connector/`. Never edit a copy: change `shared/doc-index/`, then run `python3 scripts/sync_shared.py` (CI runs it with `--check`). To bundle it in another plugin, add the plugin to `BUNDLES` in that script and add a `.mcp.json` and `mcp.json` that start `connector/launch.py` with the plugin's name and notes folder. A new document format is one function in `gvs_doc_index/converters.py` with `@register`. Its tests: `shared/doc-index/tests/` (see the top of `test_doc_index.py`).
+
 ## Check before you push
 
 ```bash
@@ -28,7 +32,7 @@ python3 -m unittest discover -s tests -v
 
 ## Ground rules
 
-- Plugins are plain files. No paid services, no secrets, no real client or office data. Memory templates and eval fixtures hold invented examples only.
+- Plugins are plain files, plus the shared local connector where a plugin bundles it. No paid services, no secrets, no real client or office data. Memory templates and eval fixtures hold invented examples only.
 - Anything that sends, posts or pays must wait for an explicit yes from the user in chat. Plugins draft; people approve.
 - Plugin files are read-only at runtime. A plugin saves what it learns in the user's own working folder, never inside the plugin folder.
 - Do not claim more than the docs say. Plugin formats on each tool are still moving: cite the doc URL for any manifest field you rely on, and say so in the pull request when something is a gap.

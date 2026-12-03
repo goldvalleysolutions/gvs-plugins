@@ -19,3 +19,30 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: Validate marketplace and plugins
         run: python3 scripts/validate.py --require-cli
+
+  connector:
+    # The shared local document index bundled by Librarian. Free: no model API, no secrets.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Bundled copies match shared/doc-index
+        run: python3 scripts/sync_shared.py --check
+      - name: Install uv and a local OCR tool
+        run: |
+          pipx install uv==0.13.9
+          sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr
+      - name: Install the connector's locked packages
+        run: |
+          uv export --script shared/doc-index/launch.py --frozen --no-hashes --quiet -o "$RUNNER_TEMP/requirements.txt"
+          uv venv --quiet -p 3.12 "$RUNNER_TEMP/venv"
+          VIRTUAL_ENV="$RUNNER_TEMP/venv" uv pip install --quiet -r "$RUNNER_TEMP/requirements.txt"
+      - name: Connector tests (downloads the pinned search model once, about 127 MB)
+        env:
+          DOC_INDEX_TEST_MODEL: "1"
+        run: '"$RUNNER_TEMP/venv/bin/python" -m unittest discover -s shared/doc-index/tests -v'
+      - name: Librarian eval fixtures read by the connector
+        run: '"$RUNNER_TEMP/venv/bin/python" plugins/librarian/evals/run_evals.py check --deep'
+      - name: MCP handshake through the plugin's .mcp.json
+        run: python3 scripts/mcp_smoke.py plugins/librarian
+      - name: Dependency audit
+        run: uvx --quiet pip-audit==2.10.1 --progress-spinner off -r "$RUNNER_TEMP/requirements.txt"

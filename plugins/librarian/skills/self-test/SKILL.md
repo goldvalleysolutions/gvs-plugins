@@ -10,7 +10,7 @@ Read `memory/librarian/tests.md`, `memory/librarian/index.md` and `memory/librar
 ## Run
 
 1. If `tests.md` has no tests, start from the sample questions in this plugin's `memory-templates/memory/tests.md`.
-2. For each test, answer it the way the `library` skill would, from the documents themselves. Show: the question, your answer, and the source used (document and section or page), or "the files don't say".
+2. For each test, answer it the way the `library` skill would, with the connector's `search` tool. Show: the question, your answer, and the source used (document and page, slide, sheet and cells, or section), or "the files don't say". If the connector is not running in this session, say so and do not answer from memory.
 3. After each answer, ask: "Right or wrong? Add a comment if you like." Wait for the user. Never mark a test right or wrong yourself, and never score your own answers. In a one-message conversation, show the first answer or two and stop at that question.
 4. Save the user's mark and comment next to the test in `tests.md`, with today's date.
 5. If a test is marked wrong, ask what the right answer is, offer to fix the index or add a line to `rules.md`, and rerun that test.

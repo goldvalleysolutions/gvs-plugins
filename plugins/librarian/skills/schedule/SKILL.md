@@ -5,7 +5,7 @@ description: List the documents in the library that have not been updated in a y
 
 # Out-of-date documents, reminders and posts
 
-Read `memory/librarian/index.md` and `memory/librarian/rules.md` first, and know today's date.
+Read `memory/librarian/index.md` and `memory/librarian/rules.md` first, and know today's date. If the Librarian connector tools are available, call `reindex` first so the catalog in `index.md` is current. If they are not available (for example a scheduled run in the cloud that cannot reach the connector on the user's computer), say "The Librarian connector is not reachable from this run, so this list comes from the last saved catalog" and use `index.md` as it is. Never invent a document, a date or a status.
 
 ## The list (any plan, by hand)
 
