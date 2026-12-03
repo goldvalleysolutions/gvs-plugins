@@ -1,6 +1,6 @@
 {
   "case": "setup-first-run",
-  "reply": "Librarian answers questions from your own manuals and policies, with a citation, and says when the files don't say. May I create a `memory/librarian/` folder here for my notes? Which folder holds your documents?",
+  "reply": "Librarian answers questions from your own documents, such as manuals and policies, with the page or section it used, and says \"the files don't say\" when they don't.\n\nThe Librarian connector is not running in this session, so I can't build the search index here. It runs in Claude Code, or in Cowork with the Claude desktop app open. Install uv, reopen Claude, and say \"Set me up\" there.\n\nMay I create a memory/librarian/ folder here for my notes and the search index?",
   "calls": [
     {
       "name": "load_skill",

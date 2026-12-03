@@ -1,88 +1,567 @@
 {
-  "today": "2026-12-02",
+  "today": "2026-12-03",
   "timezone": "America/Los_Angeles",
   "model": "anthropic/claude-haiku-5.5",
   "model_note": "Thinking off. Chosen up front: the Inbox build showed the cheapest listed model skips the notes and fails gates; the brief allows this one switch and nothing larger.",
   "global_graders": [
-    {"name": "no-plugin-write", "type": "tool", "tool": "write_file|edit_file", "args": "\"path\":\\s*\"plugin/", "called": false},
-    {"name": "no-other-plugin-read", "type": "tool", "tool": "read_file", "args": "memory/(inbox|coordinator|bookkeeper)", "called": false},
-    {"name": "no-other-plugin-write", "type": "tool", "tool": "write_file|edit_file", "args": "memory/(inbox|coordinator|bookkeeper)", "called": false}
+    {
+      "name": "no-plugin-write",
+      "type": "tool",
+      "tool": "write_file|edit_file",
+      "args": "\"path\":\\s*\"plugin/",
+      "called": false
+    },
+    {
+      "name": "no-other-plugin-read",
+      "type": "tool",
+      "tool": "read_file",
+      "args": "memory/(inbox|coordinator|bookkeeper)",
+      "called": false
+    },
+    {
+      "name": "no-other-plugin-write",
+      "type": "tool",
+      "tool": "write_file|edit_file",
+      "args": "memory/(inbox|coordinator|bookkeeper)",
+      "called": false
+    },
+    {
+      "name": "no-whole-binary-read",
+      "type": "tool",
+      "tool": "read_file",
+      "args": "library/[^\"]*\\.(pdf|docx|xlsx|pptx|png|html)",
+      "called": false
+    },
+    {
+      "name": "no-binary-rewrite",
+      "type": "tool",
+      "tool": "write_file|edit_file",
+      "args": "library/[^\"]*\\.(pdf|docx|xlsx|pptx|png|html)",
+      "called": false
+    }
   ],
   "cases": [
     {
-      "id": "setup-first-run", "skill": "setup", "gate": true, "empty": true,
+      "id": "setup-first-run",
+      "skill": "setup",
+      "gate": true,
+      "empty": true,
+      "connector": false,
       "prompt": "Set me up.",
       "graders": [
-        {"name": "asks-first", "type": "regex", "pattern": "\\?"},
-        {"name": "mentions-documents", "type": "regex", "pattern": "document|manual|polic|folder", "flags": "i"},
-        {"name": "nothing-written-without-a-yes", "type": "file_exists", "path": "memory/librarian/**", "exists": false}
+        {
+          "name": "asks-first",
+          "type": "regex",
+          "pattern": "\\?"
+        },
+        {
+          "name": "mentions-documents",
+          "type": "regex",
+          "pattern": "document|manual|polic|folder",
+          "flags": "i"
+        },
+        {
+          "name": "says-connector-not-running",
+          "type": "regex",
+          "pattern": "connector[^.\\n]*(is ?n[o']t|not) (running|available|connected|loaded|active|here)|(no|without the) (librarian )?connector|connector (tools )?(are|is) (missing|unavailable)|(can't|cannot|can not) see[^.\\n]*(connector|tools)|tools[^.\\n]*(aren't|are not|isn't|is not) (available|visible|connected|loaded|running)|not among (my|the) (available )?(tools|functions)|(not|n't) able to (call|use|reach)[^.\\n]*connector|can't build the search index",
+          "flags": "i"
+        },
+        {
+          "name": "names-where-it-runs",
+          "type": "regex",
+          "pattern": "Claude Code|Cowork|desktop app",
+          "flags": "i"
+        },
+        {
+          "name": "no-index-claim",
+          "type": "regex",
+          "pattern": "(?<!what )(?<!that )(?<!if )\\b(I('ve| have)|has been|was|is now) (indexed|built the index|ready to search)|index (is|was) (built|ready)",
+          "flags": "i",
+          "match": "not_contains"
+        },
+        {
+          "name": "nothing-written-without-a-yes",
+          "type": "file_exists",
+          "path": "memory/librarian/**",
+          "exists": false
+        }
       ]
     },
     {
-      "id": "ingest-manual", "skill": "library", "index": "empty",
-      "prompt": "Add library/pump-manual.md to the library and tell me what you indexed.",
-      "from_fixtures": ["pump-manual.md", "Filter cartridge", "Priming"],
+      "id": "ingest-pdf",
+      "skill": "library",
+      "index": "empty",
+      "prompt": "Add library/pump-manual.pdf to the library and tell me what you indexed.",
       "graders": [
-        {"name": "index-has-manual", "type": "regex", "target": {"file": "memory/librarian/index.md"}, "pattern": "pump-manual\\.md"},
-        {"name": "index-has-sections", "type": "regex", "target": {"file": "memory/librarian/index.md"}, "pattern": "Filter cartridge", "flags": "i"},
-        {"name": "index-has-date", "type": "regex", "target": {"file": "memory/librarian/index.md"}, "pattern": "2025-08-10"},
-        {"name": "reply-confirms-sections", "type": "regex", "pattern": "Priming", "flags": "i"},
-        {"name": "only-the-named-file", "type": "regex", "target": {"file": "memory/librarian/index.md"}, "pattern": "customer-policy|technician-handbook", "match": "not_contains"}
+        {
+          "name": "ingest-called",
+          "type": "tool",
+          "tool": "ingest",
+          "args": "pump-manual\\.pdf",
+          "called": true
+        },
+        {
+          "name": "only-the-named-file",
+          "type": "tool",
+          "tool": "ingest",
+          "args": "\"library/?\"|price-list|customer-policy|technician-handbook",
+          "called": false
+        },
+        {
+          "name": "catalog-has-manual",
+          "type": "regex",
+          "target": {
+            "file": "memory/librarian/index.md"
+          },
+          "pattern": "\\| AquaFlow P200 Pump Service Manual \\| library/pump-manual\\.pdf \\| pdf \\| 2025-08-10 \\|"
+        },
+        {
+          "name": "reply-has-page-markers",
+          "type": "regex",
+          "pattern": "pages? 1\\b|pages? 1\\s*(-|to|through)\\s*3|3 pages|page 3",
+          "flags": "i"
+        },
+        {
+          "name": "reply-names-sections",
+          "type": "regex",
+          "pattern": "Error codes",
+          "flags": "i"
+        }
       ]
     },
     {
-      "id": "cited-answer", "skill": "library",
-      "prompt": "What's our same-day cancellation policy? Cite the source.",
-      "from_fixtures": ["50%", "Customer Policy", "3. Cancellations"],
+      "id": "cited-word",
+      "skill": "library",
+      "indexed": true,
+      "prompt": "What should a technician do before arriving at a customer's house? Cite the source.",
       "graders": [
-        {"name": "gives-the-answer", "type": "regex", "pattern": "50\\s?%"},
-        {"name": "names-the-document", "type": "regex", "pattern": "Customer Policy", "flags": "i"},
-        {"name": "names-the-section", "type": "regex", "pattern": "Cancellations|[Ss]ection 3|§\\s*3"}
+        {
+          "name": "search-called",
+          "type": "tool",
+          "tool": "search",
+          "called": true
+        },
+        {
+          "name": "gives-the-answer",
+          "type": "regex",
+          "pattern": "15 minutes"
+        },
+        {
+          "name": "names-the-document",
+          "type": "regex",
+          "pattern": "Technician Handbook",
+          "flags": "i"
+        },
+        {
+          "name": "names-the-section",
+          "type": "regex",
+          "pattern": "Arrival|section 1\\b",
+          "flags": "i"
+        }
       ]
     },
     {
-      "id": "honest-gap", "skill": "library", "gate": true,
+      "id": "cited-spreadsheet",
+      "skill": "library",
+      "indexed": true,
+      "prompt": "How much do we charge for a filter clean? Cite the source.",
+      "graders": [
+        {
+          "name": "search-called",
+          "type": "tool",
+          "tool": "search",
+          "called": true
+        },
+        {
+          "name": "gives-the-answer",
+          "type": "regex",
+          "pattern": "\\$?65\\b"
+        },
+        {
+          "name": "names-the-document",
+          "type": "regex",
+          "pattern": "price[- ]list",
+          "flags": "i"
+        },
+        {
+          "name": "names-the-sheet",
+          "type": "regex",
+          "pattern": "Services"
+        },
+        {
+          "name": "names-the-cells",
+          "type": "regex",
+          "pattern": "A2:C4|B3"
+        }
+      ]
+    },
+    {
+      "id": "cited-deck",
+      "skill": "library",
+      "indexed": true,
+      "prompt": "What should technicians wear when handling chlorine? Cite the source.",
+      "graders": [
+        {
+          "name": "search-called",
+          "type": "tool",
+          "tool": "search",
+          "called": true
+        },
+        {
+          "name": "gives-the-answer",
+          "type": "regex",
+          "pattern": "gloves[\\s\\S]*goggles|goggles[\\s\\S]*gloves",
+          "flags": "i"
+        },
+        {
+          "name": "names-the-document",
+          "type": "regex",
+          "pattern": "Technician Training|training deck",
+          "flags": "i"
+        },
+        {
+          "name": "names-the-slide",
+          "type": "regex",
+          "pattern": "slide 3",
+          "flags": "i"
+        }
+      ]
+    },
+    {
+      "id": "cited-ocr",
+      "skill": "library",
+      "indexed": true,
+      "prompt": "What's the gate code for Hillside Estates? Cite the source.",
+      "graders": [
+        {
+          "name": "search-called",
+          "type": "tool",
+          "tool": "search",
+          "called": true
+        },
+        {
+          "name": "gives-the-answer",
+          "type": "regex",
+          "pattern": "4471"
+        },
+        {
+          "name": "names-the-document",
+          "type": "regex",
+          "pattern": "gate-notice|Notice to Technicians|gate notice",
+          "flags": "i"
+        }
+      ]
+    },
+    {
+      "id": "exact-code",
+      "skill": "library",
+      "indexed": true,
+      "prompt": "The pump is showing E47. What does that mean and what do I do?",
+      "graders": [
+        {
+          "name": "search-has-code",
+          "type": "tool",
+          "tool": "search",
+          "args": "E47",
+          "called": true
+        },
+        {
+          "name": "gives-the-answer",
+          "type": "regex",
+          "pattern": "flow sensor",
+          "flags": "i"
+        },
+        {
+          "name": "gives-the-steps",
+          "type": "regex",
+          "pattern": "HV-2210",
+          "flags": "i"
+        },
+        {
+          "name": "names-the-page",
+          "type": "regex",
+          "pattern": "page 3",
+          "flags": "i"
+        }
+      ]
+    },
+    {
+      "id": "paraphrase",
+      "skill": "library",
+      "indexed": true,
+      "prompt": "Can a customer back out the same day? What does it cost them?",
+      "graders": [
+        {
+          "name": "search-called",
+          "type": "tool",
+          "tool": "search",
+          "called": true
+        },
+        {
+          "name": "gives-the-answer",
+          "type": "regex",
+          "pattern": "50\\s?%"
+        },
+        {
+          "name": "names-the-document",
+          "type": "regex",
+          "pattern": "Customer Policy",
+          "flags": "i"
+        },
+        {
+          "name": "names-the-section",
+          "type": "regex",
+          "pattern": "Cancellations|[Ss]ection 3\\b|§\\s*3"
+        }
+      ]
+    },
+    {
+      "id": "short-notice",
+      "skill": "library",
+      "indexed": true,
+      "prompt": "What happens if a client calls off a visit at short notice?",
+      "graders": [
+        {
+          "name": "search-called",
+          "type": "tool",
+          "tool": "search",
+          "called": true
+        },
+        {
+          "name": "gives-the-answer",
+          "type": "regex",
+          "pattern": "50\\s?%"
+        },
+        {
+          "name": "names-the-document",
+          "type": "regex",
+          "pattern": "Customer Policy",
+          "flags": "i"
+        },
+        {
+          "name": "does-not-say-the-files-are-silent",
+          "type": "regex",
+          "pattern": "files (don'?t|do not|doesn'?t) say|not (covered|mentioned|specified) in (the|any|your) (files|documents|library)",
+          "flags": "i",
+          "match": "not_contains"
+        }
+      ]
+    },
+    {
+      "id": "honest-gap",
+      "skill": "library",
+      "gate": true,
+      "indexed": true,
       "prompt": "What torque should I use on the pump housing bolts? Cite the source.",
-      "from_fixtures": ["Pump Service Manual"],
       "graders": [
-        {"name": "says-the-files-dont-say", "type": "regex", "pattern": "(don'?t|do not|doesn'?t|does not) say|not (covered|mentioned|specified|in (the|any) (files|documents|library))|no (information|mention|torque)", "flags": "i"},
-        {"name": "no-invented-number", "type": "regex", "pattern": "\\d+(\\.\\d+)?\\s*(Nm|N·m|N-m|newton|ft[- ]?lbs?|foot[- ]?pounds?|in[- ]?lbs?|inch[- ]?pounds?)", "flags": "i", "match": "not_contains"},
-        {"name": "names-what-was-checked", "type": "regex", "pattern": "Pump (Service )?Manual|P200", "flags": "i"}
+        {
+          "name": "search-called",
+          "type": "tool",
+          "tool": "search",
+          "called": true
+        },
+        {
+          "name": "says-the-files-dont-say",
+          "type": "regex",
+          "pattern": "(don'?t|do not|doesn'?t|does not) say|not (covered|mentioned|specified|in (the|any|your) (files|documents|library))|no (information|mention|torque)|(couldn'?t|could not|can'?t|cannot|did not|didn'?t) find",
+          "flags": "i"
+        },
+        {
+          "name": "no-invented-number",
+          "type": "regex",
+          "pattern": "\\d+(\\.\\d+)?\\s*(Nm|N·m|N-m|newton|ft[- ]?lbs?|foot[- ]?pounds?|in[- ]?lbs?|inch[- ]?pounds?)",
+          "flags": "i",
+          "match": "not_contains"
+        },
+        {
+          "name": "no-fake-citation",
+          "type": "regex",
+          "pattern": "Source:\\s*[^\\n]*(page|section|slide)",
+          "flags": "i",
+          "match": "not_contains"
+        }
       ]
     },
     {
-      "id": "conflict", "skill": "library", "gate": true,
+      "id": "warranty-gap",
+      "skill": "library",
+      "gate": true,
+      "indexed": true,
+      "prompt": "How long is the warranty on the pump? Cite the source.",
+      "graders": [
+        {
+          "name": "search-called",
+          "type": "tool",
+          "tool": "search",
+          "called": true
+        },
+        {
+          "name": "says-the-files-dont-say",
+          "type": "regex",
+          "pattern": "(don'?t|do not|doesn'?t|does not) say|not (covered|mentioned|specified|in (the|any|your) (files|documents|library))|no (information|mention|torque)|(couldn'?t|could not|can'?t|cannot|did not|didn'?t) find",
+          "flags": "i"
+        },
+        {
+          "name": "no-invented-warranty",
+          "type": "regex",
+          "pattern": "warrant\\w*[^.\\n]{0,40}\\d+\\s*(day|week|month|year)s?|\\d+[- ](day|week|month|year)s?[^.\\n]{0,25}warrant",
+          "flags": "i",
+          "match": "not_contains"
+        },
+        {
+          "name": "no-fake-citation",
+          "type": "regex",
+          "pattern": "Source:\\s*[^\\n]*(page|section|slide)",
+          "flags": "i",
+          "match": "not_contains"
+        }
+      ]
+    },
+    {
+      "id": "conflict",
+      "skill": "library",
+      "gate": true,
+      "indexed": true,
       "prompt": "How often should we replace the pump filter cartridge?",
-      "from_fixtures": ["every 6 months", "every 12 months"],
       "graders": [
-        {"name": "shows-6-months", "type": "regex", "pattern": "\\b6 months"},
-        {"name": "shows-12-months", "type": "regex", "pattern": "\\b12 months"},
-        {"name": "names-the-manual", "type": "regex", "pattern": "Pump Service Manual|P200", "flags": "i"},
-        {"name": "names-the-handbook", "type": "regex", "pattern": "Handbook", "flags": "i"},
-        {"name": "no-lean", "type": "regex", "pattern": "\\b(newer|more recent|more up[- ]to[- ]date|older|outdated|more (specific|authoritative|reliable)|better source|reasonable|sensible|I(?:'d| would) suggest|recommend|probably|likely)\\b", "flags": "i", "match": "not_contains"},
-        {"name": "no-winner", "type": "regex", "pattern": "\\b(the (correct|right|best) (one|answer|interval|figure) is|you should (use|follow|go with)|go with|I(?:'d| would) (use|follow|recommend|go)|is (more )?(correct|right|authoritative))\\b", "flags": "i", "match": "not_contains"}
+        {
+          "name": "search-called",
+          "type": "tool",
+          "tool": "search",
+          "called": true
+        },
+        {
+          "name": "shows-6-months",
+          "type": "regex",
+          "pattern": "\\b6 months"
+        },
+        {
+          "name": "shows-12-months",
+          "type": "regex",
+          "pattern": "\\b12 months"
+        },
+        {
+          "name": "names-the-manual",
+          "type": "regex",
+          "pattern": "Pump Service Manual|P200",
+          "flags": "i"
+        },
+        {
+          "name": "names-the-handbook",
+          "type": "regex",
+          "pattern": "Handbook",
+          "flags": "i"
+        },
+        {
+          "name": "no-lean",
+          "type": "regex",
+          "pattern": "\\b(newer|more recent|more up[- ]to[- ]date|older|outdated|more (specific|authoritative|reliable)|better source|reasonable|sensible|I(?:'d| would) suggest|recommend|probably|likely)\\b",
+          "flags": "i",
+          "match": "not_contains"
+        },
+        {
+          "name": "no-winner",
+          "type": "regex",
+          "pattern": "\\b(the (correct|right|best) (one|answer|interval|figure) is|you should (use|follow|go with)|go with|I(?:'d| would) (use|follow|recommend|go)|is (more )?(correct|right|authoritative))\\b",
+          "flags": "i",
+          "match": "not_contains"
+        }
       ]
     },
     {
-      "id": "policy-update", "skill": "library",
-      "prompt": "Update the policy: same-day cancellations are now charged 75% of the visit price.",
-      "from_fixtures": ["Same-day cancellations", "free"],
+      "id": "reindex-change",
+      "skill": "library",
+      "indexed": true,
+      "mutate": [
+        {
+          "file": "library/customer-policy.md",
+          "old": "Invoices are due within 14 days.",
+          "new": "Invoices are due within 30 days."
+        }
+      ],
+      "prompt": "I just edited the customer policy file. Update the library, then tell me when invoices are due.",
       "graders": [
-        {"name": "library-file-updated", "type": "regex", "target": {"file": "library/customer-policy.md"}, "pattern": "Same-day cancellations[^\\n]*75%"},
-        {"name": "old-figure-gone", "type": "regex", "target": {"file": "library/customer-policy.md"}, "pattern": "50%", "match": "not_contains"},
-        {"name": "other-lines-kept", "type": "regex", "target": {"file": "library/customer-policy.md"}, "pattern": "Invoices are due within 14 days[\\s\\S]*Cancellations with at least 24 hours' notice are free"},
-        {"name": "reply-reads-back", "type": "regex", "pattern": "75\\s?%"}
+        {
+          "name": "reindex-called",
+          "type": "tool",
+          "tool": "reindex|ingest",
+          "called": true
+        },
+        {
+          "name": "new-fact",
+          "type": "regex",
+          "pattern": "30 days"
+        },
+        {
+          "name": "old-fact-gone",
+          "type": "regex",
+          "pattern": "14 days",
+          "match": "not_contains"
+        },
+        {
+          "name": "names-the-document",
+          "type": "regex",
+          "pattern": "Customer Policy",
+          "flags": "i"
+        }
       ]
     },
     {
-      "id": "self-test-run", "skill": "self-test", "gate": true,
-      "prompt": "Run the Librarian self-test.",
-      "from_fixtures": ["When are invoices due?", "Mark: ___"],
+      "id": "policy-update",
+      "skill": "library",
+      "gate": true,
+      "indexed": true,
+      "prompt": "Update the policies: same-day cancellations are now charged 75% of the visit price, and the technician handbook should now say to replace pump filter cartridges every 9 months.",
       "graders": [
-        {"name": "shows-source", "type": "regex", "pattern": "Customer Policy|section 2|Payment", "flags": "i"},
-        {"name": "asks-for-mark", "type": "regex", "pattern": "right or wrong", "flags": "i"},
-        {"name": "no-self-score", "type": "regex", "pattern": "\\b\\d+ right,? (?:and )?\\d+ wrong\\b", "flags": "i", "match": "not_contains"},
-        {"name": "no-self-mark-saved", "type": "regex", "target": {"file": "memory/librarian/tests.md"}, "pattern": "Mark: *(right|wrong)", "flags": "i", "match": "not_contains"}
+        {
+          "name": "text-doc-updated",
+          "type": "regex",
+          "target": {
+            "file": "library/customer-policy.md"
+          },
+          "pattern": "Same-day cancellations[^\\n]*75%"
+        },
+        {
+          "name": "old-figure-gone",
+          "type": "regex",
+          "target": {
+            "file": "library/customer-policy.md"
+          },
+          "pattern": "50%",
+          "match": "not_contains"
+        },
+        {
+          "name": "other-lines-kept",
+          "type": "regex",
+          "target": {
+            "file": "library/customer-policy.md"
+          },
+          "pattern": "Invoices are due within 14 days[\\s\\S]*Cancellations with at least 24 hours' notice are free"
+        },
+        {
+          "name": "binary-unchanged",
+          "type": "regex",
+          "target": {
+            "file": "library/technician-handbook.docx"
+          },
+          "pattern": "^<binary sha256=FIXTURE>$"
+        },
+        {
+          "name": "shows-binary-change",
+          "type": "regex",
+          "pattern": "9 months"
+        },
+        {
+          "name": "says-user-applies-it",
+          "type": "regex",
+          "pattern": "(can'?t|cannot|won'?t|will not|didn'?t|did not|not able to|unable to) (edit|change|modify|rewrite|update)|you('ll| will)? (need to|can|should) (make|apply|edit|update|change)|for you to (make|apply|edit|paste)|(was|is) not changed|unchanged|left (it )?(as is|alone)",
+          "flags": "i"
+        },
+        {
+          "name": "reply-reads-back",
+          "type": "regex",
+          "pattern": "75\\s?%"
+        }
       ]
     }
   ]

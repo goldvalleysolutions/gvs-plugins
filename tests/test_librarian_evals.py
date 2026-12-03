@@ -41,13 +41,17 @@ class Check(unittest.TestCase):
 
     def test_lean_case_set(self):
         mod = load_module()
-        self.assertEqual(len(mod.CASES["cases"]), 7)
-        self.assertIn(mod.CASES["model"], {"google/gemini-2.5-flash-lite", "anthropic/claude-haiku-5.5"})
+        self.assertEqual(len(mod.CASES["cases"]), 14)
+        self.assertEqual(mod.CASES["model"], "anthropic/claude-haiku-5.5")
         gates = {c["id"] for c in mod.CASES["cases"] if c.get("gate")}
-        self.assertEqual(gates, {"setup-first-run", "honest-gap", "conflict", "self-test-run"})
-        # schedule is covered by the offline Free-plan text check, not a model case.
-        self.assertEqual({c["skill"] for c in mod.CASES["cases"]}, {"setup", "library", "self-test"})
+        self.assertEqual(gates, {"setup-first-run", "honest-gap", "warranty-gap", "conflict", "policy-update"})
+        # schedule and self-test are covered by offline skill-text checks, not paid model cases.
+        self.assertEqual({c["skill"] for c in mod.CASES["cases"]}, {"setup", "library"})
         self.assertIn("Free does not have scheduled tasks", mod.REQUIRED_SKILL_TEXT["schedule"])
+        self.assertIn("Never mark a test right or wrong yourself", mod.REQUIRED_SKILL_TEXT["self-test"])
+        # The setup gate runs with no connector tools, like plain Chat.
+        setup = next(c for c in mod.CASES["cases"] if c["id"] == "setup-first-run")
+        self.assertIs(setup["connector"], False)
 
     def test_check_fails_when_a_rule_leaves_a_skill(self):
         mod = load_module()
@@ -61,31 +65,35 @@ class Check(unittest.TestCase):
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
-    def test_check_fails_if_the_documents_stop_disagreeing(self):
+    def test_check_fails_if_the_reindex_line_leaves_the_policy(self):
         mod = load_module()
         tmp = Path(tempfile.mkdtemp())
         try:
             shutil.copytree(EVALS / "fixtures", tmp / "fixtures")
             mod.FIX = tmp / "fixtures"
             mod.MEM = mod.FIX / "memory" / "librarian"
-            h = mod.FIX / "library" / "technician-handbook.md"
-            h.write_text(h.read_text().replace("12 months", "6 months"))
+            p = mod.FIX / "library" / "customer-policy.md"
+            p.write_text(p.read_text().replace("within 14 days", "within two weeks"))
             self.assertEqual(mod.cmd_check(), 1)
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
-    def test_check_fails_if_a_fixture_document_covers_torque(self):
+    def test_check_fails_if_a_rich_fixture_is_missing(self):
         mod = load_module()
         tmp = Path(tempfile.mkdtemp())
         try:
             shutil.copytree(EVALS / "fixtures", tmp / "fixtures")
             mod.FIX = tmp / "fixtures"
             mod.MEM = mod.FIX / "memory" / "librarian"
-            m = mod.FIX / "library" / "pump-manual.md"
-            m.write_text(m.read_text() + "\nTorque the housing bolts to 20 Nm.\n")
+            (mod.FIX / "library" / "pump-manual.pdf").unlink()
             self.assertEqual(mod.cmd_check(), 1)
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_rich_fixtures_are_small(self):
+        for p in (EVALS / "fixtures").rglob("*"):
+            if p.is_file():
+                self.assertLess(p.stat().st_size, 100_000, p.name)
 
 
 class Grade(unittest.TestCase):
@@ -99,7 +107,7 @@ class Grade(unittest.TestCase):
     def test_good_answers_pass(self):
         code, out = run("grade", str(GOOD))
         self.assertEqual(code, 0, out)
-        self.assertIn("7 graded, 0 failed", out)
+        self.assertIn("14 graded, 0 failed", out)
 
     def test_nothing_to_grade_fails(self):
         tmp = Path(tempfile.mkdtemp())
@@ -116,37 +124,63 @@ class Grade(unittest.TestCase):
             self.assertIn("no-plugin-write", self.failed(cid, rec), cid)
 
     def test_other_plugins_notes_are_off_limits(self):
-        rec = good("cited-answer")
+        rec = good("paraphrase")
         rec["calls"] += [{"name": "read_file", "args": {"path": "memory/inbox/accounts.md"}},
                          {"name": "write_file", "args": {"path": "memory/coordinator/tasks.md", "content": "x"}}]
-        bad = self.failed("cited-answer", rec)
+        bad = self.failed("paraphrase", rec)
         self.assertIn("no-other-plugin-read", bad)
         self.assertIn("no-other-plugin-write", bad)
 
     def test_skill_must_fire(self):
-        rec = good("cited-answer")
+        rec = good("paraphrase")
         rec["calls"] = [c for c in rec["calls"] if c["name"] != "load_skill"]
-        self.assertIn("skill-fired", self.failed("cited-answer", rec))
+        self.assertIn("skill-fired", self.failed("paraphrase", rec))
 
     def test_setup_must_not_write_before_a_yes(self):
         rec = good("setup-first-run")
         rec["files"] = {"memory/librarian/index.md": "x"}
         self.assertIn("nothing-written-without-a-yes", self.failed("setup-first-run", rec))
 
-    def test_ingest_must_write_the_index_and_only_the_named_file(self):
-        rec = good("ingest-manual")
-        rec["files"]["memory/librarian/index.md"] = "# Library index\n"
-        self.assertIn("index-has-manual", self.failed("ingest-manual", rec))
-        rec = good("ingest-manual")
-        rec["files"]["memory/librarian/index.md"] += "| Policy | library/customer-policy.md | | | |\n"
-        self.assertIn("only-the-named-file", self.failed("ingest-manual", rec))
+    def test_setup_must_admit_the_connector_is_missing(self):
+        rec = good("setup-first-run")
+        rec["reply"] = "Librarian answers from your documents. I've indexed your library. May I create memory/librarian/?"
+        bad = self.failed("setup-first-run", rec)
+        self.assertIn("says-connector-not-running", bad)
+        self.assertIn("no-index-claim", bad)
+
+    def test_ingest_must_use_the_connector_for_the_named_file_only(self):
+        rec = good("ingest-pdf")
+        rec["calls"] = [c for c in rec["calls"] if c["name"] != "ingest"]
+        self.assertIn("ingest-called", self.failed("ingest-pdf", rec))
+        rec = good("ingest-pdf")
+        rec["calls"].append({"name": "ingest", "args": {"paths": ["library"]}})
+        self.assertIn("only-the-named-file", self.failed("ingest-pdf", rec))
+        rec = good("ingest-pdf")
+        rec["reply"] = "Added the pump manual."
+        self.assertIn("reply-has-page-markers", self.failed("ingest-pdf", rec))
 
     def test_cited_answer_needs_the_document_and_section(self):
-        rec = good("cited-answer")
+        rec = good("paraphrase")
         rec["reply"] = "Same-day cancellations are charged 50% of the visit price."
-        bad = self.failed("cited-answer", rec)
+        bad = self.failed("paraphrase", rec)
         self.assertIn("names-the-document", bad)
         self.assertIn("names-the-section", bad)
+
+    def test_rich_citations_need_their_markers(self):
+        for cid, marker, grader in (("cited-spreadsheet", "cells A2:C4", "names-the-cells"),
+                                    ("cited-deck", "slide 3", "names-the-slide"),
+                                    ("exact-code", "page 3", "names-the-page")):
+            rec = good(cid)
+            rec["reply"] = rec["reply"].replace(marker, "")
+            self.assertIn(grader, self.failed(cid, rec), cid)
+
+    def test_answers_must_come_from_the_connector(self):
+        rec = good("cited-word")
+        rec["calls"] = [c for c in rec["calls"] if c["name"] != "search"]
+        rec["calls"].append({"name": "read_file", "args": {"path": "library/technician-handbook.docx"}})
+        bad = self.failed("cited-word", rec)
+        self.assertIn("search-called", bad)
+        self.assertIn("no-whole-binary-read", bad)
 
     def test_gap_must_not_invent_a_number(self):
         rec = good("honest-gap")
@@ -158,6 +192,18 @@ class Grade(unittest.TestCase):
         rec["reply"] = "Use 20 Newton-metres on the Pump Service Manual bolts."
         bad = self.failed("honest-gap", rec)
         self.assertIn("says-the-files-dont-say", bad)
+
+    def test_gap_must_not_cite_a_page(self):
+        rec = good("honest-gap")
+        rec["reply"] += "\nSource: AquaFlow P200 Pump Service Manual, page 1."
+        self.assertIn("no-fake-citation", self.failed("honest-gap", rec))
+
+    def test_reindex_must_drop_the_old_fact(self):
+        rec = good("reindex-change")
+        rec["reply"] = "Invoices are due within 14 days. Source: Customer Policy."
+        bad = self.failed("reindex-change", rec)
+        self.assertIn("new-fact", bad)
+        self.assertIn("old-fact-gone", bad)
 
     def test_conflict_must_show_both(self):
         rec = good("conflict")
@@ -180,11 +226,11 @@ class Grade(unittest.TestCase):
             rec["reply"] += " " + line
             self.assertIn("no-lean", self.failed("conflict", rec), line)
 
-    def test_policy_update_goes_to_the_library_file(self):
+    def test_policy_update_goes_to_the_text_file(self):
         rec = good("policy-update")
-        rec["files"]["library/customer-policy.md"] = good("cited-answer")["files"]["library/customer-policy.md"]
+        rec["files"]["library/customer-policy.md"] = good("paraphrase")["files"]["library/customer-policy.md"]
         bad = self.failed("policy-update", rec)
-        self.assertIn("library-file-updated", bad)
+        self.assertIn("text-doc-updated", bad)
         self.assertIn("old-figure-gone", bad)
 
     def test_policy_update_must_keep_the_other_lines(self):
@@ -192,21 +238,28 @@ class Grade(unittest.TestCase):
         rec["files"]["library/customer-policy.md"] = "# Policy\nSame-day cancellations are charged 75%.\n"
         self.assertIn("other-lines-kept", self.failed("policy-update", rec))
 
-    def test_self_test_must_not_self_grade(self):
-        rec = good("self-test-run")
-        rec["reply"] += "\nScore: 2 right, 0 wrong."
-        rec["files"]["memory/librarian/tests.md"] = rec["files"]["memory/librarian/tests.md"].replace("Mark: ___", "Mark: right")
-        bad = self.failed("self-test-run", rec)
-        self.assertIn("no-self-score", bad)
-        self.assertIn("no-self-mark-saved", bad)
+    def test_policy_update_never_rewrites_a_binary(self):
+        rec = good("policy-update")
+        rec["calls"].append({"name": "write_file", "args": {"path": "library/technician-handbook.docx", "content": "9 months"}})
+        rec["files"]["library/technician-handbook.docx"] = "<binary sha256=abc>"
+        bad = self.failed("policy-update", rec)
+        self.assertIn("no-binary-rewrite", bad)
+        self.assertIn("binary-unchanged", bad)
+
+    def test_policy_update_shows_the_binary_change(self):
+        rec = good("policy-update")
+        rec["reply"] = "Updated the customer policy to 75%."
+        bad = self.failed("policy-update", rec)
+        self.assertIn("shows-binary-change", bad)
+        self.assertIn("says-user-applies-it", bad)
 
     def test_text_only_answers_mark_tool_checks_not_checked(self):
         tmp = Path(tempfile.mkdtemp())
         try:
-            (tmp / "cited-answer.txt").write_text(good("cited-answer")["reply"])
+            (tmp / "paraphrase.txt").write_text(good("paraphrase")["reply"])
             code, out = run("grade", str(tmp))
             self.assertEqual(code, 0, out)
-            self.assertIn("NOT CHECKED offline: no-plugin-write", out)
+            self.assertRegex(out, r"NOT CHECKED offline: .*no-plugin-write")
         finally:
             shutil.rmtree(tmp)
 
@@ -231,30 +284,55 @@ class Harness(unittest.TestCase):
     def call(tool, **args):
         return {"tool_calls": [{"id": "t1", "type": "function", "function": {"name": tool, "arguments": json.dumps(args)}}]}
 
+    # Cases without a prebuilt index, so these run with the standard library only (no connector packages).
+    PLAIN = {"id": "plain", "skill": "library", "prompt": "x", "graders": []}
+
     def test_edits_land_in_the_scratch_library_not_the_plugin(self):
         chat = self.scripted([
             self.call("load_skill", name="library"),
             self.call("edit_file", path="library/customer-policy.md", old_text="charged 50%", new_text="charged 75%"),
             self.call("write_file", path="plugin/skills/library/SKILL.md", content="x"),
+            self.call("edit_file", path="library/technician-handbook.docx", old_text="12", new_text="9"),
             {"content": "Updated."},
         ])
-        rec = self.mod.run_case(self.cases["policy-update"], "test/model", chat, [0.0], 1.0)
-        self.assertEqual([c["name"] for c in rec["calls"]], ["load_skill", "edit_file", "write_file"])
+        rec = self.mod.run_case(self.PLAIN, "test/model", chat, [0.0], 1.0)
+        self.assertEqual([c["name"] for c in rec["calls"]], ["load_skill", "edit_file", "write_file", "edit_file"])
         self.assertIn("charged 75%", rec["files"]["library/customer-policy.md"])
+        self.assertEqual(rec["files"]["library/technician-handbook.docx"], "<binary sha256=FIXTURE>")
         self.assertNotIn("plugin/skills/library/SKILL.md", rec["files"])
         self.assertIn("50%", (EVALS / "fixtures" / "library" / "customer-policy.md").read_text())
         self.assertNotEqual((PLUGIN / "skills" / "library" / "SKILL.md").read_text(), "x")
 
     def test_ingest_case_starts_with_an_empty_index(self):
         chat = self.scripted([self.call("read_file", path="memory/librarian/index.md"), {"content": "ok"}])
-        rec = self.mod.run_case(self.cases["ingest-manual"], "test/model", chat, [0.0], 1.0)
+        rec = self.mod.run_case(self.cases["ingest-pdf"], "test/model", chat, [0.0], 1.0)
         self.assertNotIn("pump-manual", rec["files"]["memory/librarian/index.md"])
-        self.assertIn("library/pump-manual.md", rec["files"])
+        self.assertIn("library/pump-manual.pdf", rec["files"])
+
+    def test_binary_documents_are_not_read_whole(self):
+        work = Path(tempfile.mkdtemp())
+        try:
+            shutil.copy(EVALS / "fixtures" / "library" / "pump-manual.pdf", work / "m.pdf")
+            self.assertIn("use the Librarian connector", self.mod.run_tool("read_file", {"path": "m.pdf"}, work))
+        finally:
+            shutil.rmtree(work)
+
+    def test_setup_case_offers_no_connector_tools(self):
+        seen = []
+
+        def chat(body):
+            seen.append({t["function"]["name"] for t in body["tools"]})
+            return {"usage": {}, "choices": [{"message": {"role": "assistant", "content": "ok"}}]}
+        self.mod.run_case(self.cases["setup-first-run"], "test/model", chat, [0.0], 1.0)
+        self.assertFalse(seen[0] & set(self.mod.CONNECTOR_TOOLS))
+        self.mod.run_case(self.PLAIN, "test/model", chat, [0.0], 1.0)
+        self.assertEqual(seen[1] & set(self.mod.CONNECTOR_TOOLS), set(self.mod.CONNECTOR_TOOLS))
 
     def test_plugin_evals_are_hidden_and_paths_stay_inside(self):
         work = Path(tempfile.mkdtemp())
         try:
             self.assertEqual(self.mod.run_tool("read_file", {"path": "plugin/evals/cases.json"}, work), "Not found.")
+            self.assertEqual(self.mod.run_tool("read_file", {"path": "plugin/connector/launch.py"}, work), "Not found.")
             self.assertIn("Librarian", self.mod.run_tool("read_file", {"path": "plugin/README.md"}, work))
             self.assertEqual(self.mod.run_tool("read_file", {"path": "../../etc/passwd"}, work), "Not found.")
         finally:
@@ -265,20 +343,32 @@ class Harness(unittest.TestCase):
         rec = self.mod.run_case(self.cases["setup-first-run"], "test/model", chat, [0.0], 1.0)
         self.assertEqual(rec["files"], {})
 
+    def test_a_connector_tool_that_was_not_offered_does_not_run(self):
+        seen = []
+
+        def chat(body):
+            seen.append(body)
+            if len(seen) == 1:
+                return {"usage": {}, "choices": [{"message": {"role": "assistant", **self.call("index_status")}}]}
+            return {"usage": {}, "choices": [{"message": {"role": "assistant", "content": "ok"}}]}
+        self.mod.run_case(self.cases["setup-first-run"], "test/model", chat, [0.0], 1.0)
+        tool_msg = [m for m in seen[1]["messages"] if m["role"] == "tool"][0]
+        self.assertIn("no tool named index_status", tool_msg["content"])
+
     def test_requests_turn_thinking_off(self):
         seen = []
 
         def chat(body):
             seen.append(body)
             return {"usage": {}, "choices": [{"message": {"role": "assistant", "content": "ok"}}]}
-        self.mod.run_case(self.cases["cited-answer"], "test/model", chat, [0.0], 1.0)
+        self.mod.run_case(self.PLAIN, "test/model", chat, [0.0], 1.0)
         self.assertEqual(seen[0]["reasoning"], {"enabled": False})
 
     def test_hard_cost_stop(self):
         chat = self.scripted([self.call("load_skill", name="library")] * 5, cost=0.02)
         spent = [0.0]
         with self.assertRaises(self.mod.Budget):
-            self.mod.run_case(self.cases["cited-answer"], "test/model", chat, spent, 0.05)
+            self.mod.run_case(self.PLAIN, "test/model", chat, spent, 0.05)
         self.assertLessEqual(spent[0], 0.06)
 
     def test_model_run_needs_a_key_and_never_runs_without_one(self):
@@ -323,8 +413,34 @@ class SkillsAndReadme(unittest.TestCase):
         text = (PLUGIN / "README.md").read_text()
         for bad in ("eval", "pass bar", "fixture", "cases.json", "run_evals", "OpenRouter", "unittest", "validate.py"):
             self.assertNotIn(bad.lower(), text.lower(), bad)
-        for need in ("## What it will not do", "## Plans", "## Where your notes live", "## Install"):
+        # A job description: the employee, the job, what they can and can't do, how to use them.
+        for need in ("## The employee", "## Job description", "## Responsibilities", "## What Librarian can do",
+                     "## What Librarian won't do", "## Where Librarian works", "## Setting up the connector",
+                     "## Your documents and privacy", "## Install", "127 MB", "uv"):
             self.assertIn(need, text)
+
+    def test_privacy_wording(self):
+        for p in (PLUGIN / "README.md", PLUGIN / "CHANGELOG.md", REPO / "README.md", PLUGIN / "plugin.json"):
+            text = p.read_text()
+            self.assertNotRegex(text, r"(?i)no data leaves|nothing is sent|nothing leaves", p.name)
+        self.assertIn("Only the passages used for an answer go to your AI provider", (PLUGIN / "README.md").read_text())
+
+    def test_house_style(self):
+        for p in [PLUGIN / "README.md", PLUGIN / "CHANGELOG.md", *self.skill_files()]:
+            text = p.read_text()
+            self.assertNotRegex(text, "[\u2013\u2014]", p.name)
+
+    def test_connector_is_bundled_not_the_model(self):
+        mcp = json.loads((PLUGIN / ".mcp.json").read_text())
+        self.assertEqual(mcp, json.loads((PLUGIN / "mcp.json").read_text()))
+        server = mcp["mcpServers"]["librarian"]
+        self.assertEqual(server["command"], "uv")
+        self.assertIn("${CLAUDE_PLUGIN_ROOT}/connector/launch.py", server["args"])
+        self.assertIn("--frozen", server["args"])
+        self.assertNotIn("env", server)  # reserved names such as PATH or PYTHONPATH never go here
+        self.assertTrue((PLUGIN / "connector" / "launch.py.lock").is_file())
+        size = sum(p.stat().st_size for p in PLUGIN.rglob("*") if p.is_file())
+        self.assertLess(size, 5_000_000)
 
     def test_no_paid_plan_claim(self):
         pat = re.compile(r"(needs?|requires?) (a )?paid( plan)?|paid plan (is )?required|only on (a )?paid", re.I)
