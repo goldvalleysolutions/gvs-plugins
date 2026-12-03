@@ -8,6 +8,16 @@ Your office's document librarian, on personal Claude. Librarian knows your manua
 
 Librarian is a careful records clerk who has read every document you handed over and never guesses. Ask a question and you get a short answer with its source. If the answer is not in your documents, you hear "the files don't say", not a made-up number. If two documents disagree, you see both and you decide.
 
+## How to use Librarian
+
+1. Install `uv` and Python (see the box below and the step-by-step guides under "Setting up the connector").
+2. Install the Librarian plugin (see "Install" at the end).
+3. Say "Set me up." Librarian checks the connector, asks before it creates its notes folder, and asks which folder holds your documents.
+4. Ask questions in your own words. Every answer comes with its source, or "the files don't say".
+
+> **You need Python 3.10 to 3.14 and `uv` before Librarian can search your documents.**
+> `uv` is a free tool that runs Librarian's connector. It downloads and manages a private copy of Python for it, so you do not have to install Python yourself, but both must be in place for the connector to start. Pick Mac or Windows under "Setting up the connector" for plain step-by-step instructions, and run `uv --version` to check that it worked.
+
 ## Job description
 
 Keep the office's documents searchable and answer questions from them, with a citation every time.
@@ -62,14 +72,39 @@ A scheduled reminder to review old documents needs a plan with scheduled tasks (
 
 ## Setting up the connector
 
-1. Install `uv`, a free tool that runs the connector and brings its own Python (3.10 to 3.14), so there is nothing else to install or manage.
-   - macOS or Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh` (or `brew install uv`)
-   - Windows (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"` (or `winget install --id=astral-sh.uv -e`)
-2. Quit and reopen Claude, then say "Set me up." Librarian checks that the connector is running. The very first start can take a minute or two while `uv` fetches what the connector needs; if it shows as failed, wait a minute and restart Claude.
-3. The first time, the connector downloads its search model once, about 127 MB, into a cache folder on your computer. After that it works offline, with no API key and no extra cost.
-4. Optional, for scanned pages and photos of documents: install Tesseract (or OCRmyPDF) so Librarian can read their text on your computer. Without one, those files are listed as not readable.
+Do this once. It takes about ten minutes, most of it waiting for downloads. Pick your computer.
 
-If your network blocks the model download, copy the model files into a folder and set `DOC_INDEX_MODEL_DIR` to that folder.
+### Mac, step by step
+
+1. Open **Terminal**: press Command and Space, type `Terminal`, press Return.
+2. Look at what you already have. Type `python3 --version` and press Return. If a window offers to install "command line developer tools", you can click Cancel; you do not need them. Type `uv --version` and press Return. If it says `command not found`, that is fine, go on.
+3. Install `uv`. If you use Homebrew, type `brew install uv`. Otherwise type `curl -LsSf https://astral.sh/uv/install.sh | sh` and press Return.
+4. Close Terminal and open it again, so it finds the new tool.
+5. Type `uv --version` and press Return. You should see the word `uv` and a version number.
+6. Type `uv python install 3.12` and press Return. This downloads a private copy of Python for Librarian to use, so Python does not have to be installed on your Mac. When it finishes it says `Installed Python 3.12` followed by a number.
+7. Quit Claude completely (Command and Q) and open it again. Then say "Set me up."
+
+### Windows, step by step
+
+1. Open **PowerShell**: click Start, type `PowerShell`, press Enter.
+2. Look at what you already have. Type `python --version` and press Enter. If the Microsoft Store opens, close it; you do not need to install anything from there. Type `uv --version` and press Enter. If it says the term is not recognized, that is fine, go on.
+3. Install `uv`. Type `winget install --id=astral-sh.uv -e` and press Enter. If `winget` is not available, type `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"` instead.
+4. Close PowerShell and open it again, so it finds the new tool.
+5. Type `uv --version` and press Enter. You should see the word `uv` and a version number.
+6. Type `uv python install 3.12` and press Enter. This downloads a private copy of Python for Librarian to use, so Python does not have to be installed on your PC. When it finishes it says `Installed Python 3.12` followed by a number.
+7. Quit Claude completely (right-click its icon in the taskbar and choose Quit) and open it again. Then say "Set me up."
+
+### Check that it worked
+
+- `uv --version` prints `uv` and a number, for example `uv 0.13.9`. Any recent version is fine.
+- `python3 --version` (Mac) or `python --version` (Windows) prints `Python` and a number. If it is between 3.10 and 3.14, your own Python would work too. If it is older, newer or missing, nothing is wrong: Librarian uses the copy `uv` downloaded in step 6.
+- In Claude Code, `/mcp` shows `librarian` as connected. In the desktop app, the connector list shows it. If it shows as failed right after you install, wait a minute and restart Claude: the very first start can take a minute or two while `uv` fetches what the connector needs.
+
+### The first time you use it
+
+The first time, the connector downloads its search model once, about 127 MB, into a cache folder on your computer. After that it works offline, with no API key and no extra cost. If your network blocks the download, copy the model files into a folder and set `DOC_INDEX_MODEL_DIR` to that folder.
+
+Optional, for scanned pages and photos of documents: install Tesseract (or OCRmyPDF) so Librarian can read their text on your computer. Without one, those files are listed as not readable.
 
 ## Your documents and privacy
 

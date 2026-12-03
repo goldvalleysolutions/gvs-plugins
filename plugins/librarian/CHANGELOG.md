@@ -8,7 +8,8 @@
 - Re-indexing only reads new or changed files and drops removed ones.
 - Scanned pages and images are read with a local OCR tool (Tesseract or OCRmyPDF) if one is installed; otherwise they are listed as not readable, with how to fix it. Librarian never uses an online OCR service.
 - The first run downloads the search model once (about 127 MB) into a cache on your computer. It is not part of the plugin.
-- Needs Claude Code, or Cowork with the Claude desktop app open, and `uv` (which brings its own Python). Plain Chat cannot start the connector; Librarian says so and offers a clearly labeled reduced mode.
+- Needs Python 3.10 to 3.14 and `uv`. `uv` downloads and manages a private copy of Python, so you do not install Python yourself. The README has step-by-step installs for Mac and Windows with a quick check, and Setup checks for both first and walks you through them.
+- Runs in Claude Code, or Cowork with the Claude desktop app open. Plain Chat cannot start the connector; Librarian says so and offers a clearly labeled reduced mode.
 - Policy updates edit text and Markdown documents only; for PDF, Word, Excel or slides Librarian shows the change for you to make.
 - Your documents and the index stay on your computer. Only the passages used for an answer go to your AI provider.
 

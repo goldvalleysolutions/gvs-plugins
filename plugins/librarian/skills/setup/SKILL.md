@@ -15,8 +15,9 @@ It starts only where Claude can run a local program: **Claude Code**, or **Cowor
 
 ## Steps
 
+0. **Check Python and uv first, before anything else.** If the connector's tools (`index_status`, `search`) are available in this session, Python (3.10 to 3.14) and `uv` are working: say so in a few words and go to step 1. If they are not, check next. If you can run commands (Claude Code), run `uv --version` and `python3 --version` (on Windows `python --version`). If you cannot run commands, ask the user to open Terminal (Mac) or PowerShell (Windows), run those two commands, and tell you what they print. `uv` must print its name and a version number. Python 3.10 to 3.14 is needed, but `uv` downloads its own copy with `uv python install 3.12`, so a missing or different system Python is not a problem. If `uv` is missing, walk the user through "Installing Python and uv" below one step at a time, in plain words, and wait for them to confirm before moving on. Do not create notes or index anything until `uv --version` works.
 1. **Say what this is, in two or three sentences, in your first reply.** Librarian reads the documents the user points it at, answers with the document and page, slide, sheet or section it used, says "the files don't say" when they do not, and shows both passages when two documents disagree.
-2. **Check the connector.** If the `index_status` tool is available, call it with the working folder. If no Librarian connector tools are available in this session, say so plainly: "The Librarian connector is not running in this session, so I can't build the search index here." Explain where it runs (Claude Code, or Cowork with the desktop app open) and give the install steps below. Never say the index was built or a file was indexed when the connector is not running.
+2. **Check the connector.** If the `index_status` tool is available, call it with the working folder. If no Librarian connector tools are available in this session, say so plainly: "The Librarian connector is not running in this session, so I can't build the search index here." Explain where it runs (Claude Code, or Cowork with the desktop app open) and give the install steps in "Installing Python and uv" below. Never say the index was built or a file was indexed when the connector is not running.
 3. **Ask before writing.** If `memory/librarian/` does not exist, ask: "May I create a `memory/librarian/` folder here for my notes and the search index?" Do not create anything until the user says yes. In a one-message conversation, stop after asking.
 4. **Create the notes** from `memory-templates/` once the user agrees. Remove the placeholder example lines. Keep the catalog markers in `index.md`; the connector fills that table.
 5. **First run.** The first `index_status` or `ingest` call downloads the search model once (about 127 MB) into a cache on this computer; after that it works offline with no API key. If `index_status` shows the model downloading, say so and that it takes a minute or two.
@@ -25,10 +26,14 @@ It starts only where Claude can run a local program: **Claude Code**, or **Cowor
 8. **Offer next steps.** The self-test (`/librarian:self-test`). A list of out-of-date documents by hand now, and on Pro or higher a scheduled one (`/librarian:schedule`).
 9. **Welcome note.** Finish with the first jobs and the phrases that run them, for example: "Add the files in <folder> to the library.", "What does our <policy> say about <topic>?", "Do the files say <fact>?", "Which documents are out of date?", "Run the Librarian self-test."
 
-## Installing the connector (when it is missing or will not start)
+## Installing Python and uv (when it is missing or will not start)
 
-- It needs `uv`, a free installer for Python tools. On macOS or Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh` (or `brew install uv`). On Windows (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"` (or `winget install --id=astral-sh.uv -e`). Then fully quit and reopen Claude.
-- `uv` brings its own Python (3.10 to 3.14) the first time, so the user does not need to install Python or manage anything by hand.
+Python (3.10 to 3.14) and `uv` come first. Give the steps for the user's computer, one at a time:
+
+- **Mac:** open Terminal (Command and Space, type Terminal). Check with `uv --version`. To install: `brew install uv` if they use Homebrew, otherwise `curl -LsSf https://astral.sh/uv/install.sh | sh`. Close and reopen Terminal, run `uv --version` again (it prints `uv` and a number), then run `uv python install 3.12` (it says `Installed Python 3.12`). If a window offers to install command line developer tools, they can cancel it.
+- **Windows:** open PowerShell (Start, type PowerShell). Check with `uv --version`. To install: `winget install --id=astral-sh.uv -e`, or if `winget` is missing, `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`. Close and reopen PowerShell, run `uv --version` again, then run `uv python install 3.12`. If the Microsoft Store opens for Python, they can close it.
+- Then fully quit and reopen Claude.
+- `uv` brings its own Python, so the user does not have to install Python or manage anything else by hand.
 - In Claude Code, `/mcp` shows whether the `librarian` connector is connected. In the desktop app, the connector list shows it.
 - The very first start can take a minute or two while `uv` fetches Python and the connector's packages. If the connector shows as failed right after installing, wait a minute, then restart Claude.
 - If the computer cannot reach Hugging Face to download the search model, the model files can be copied into a folder and named with the `DOC_INDEX_MODEL_DIR` setting.
