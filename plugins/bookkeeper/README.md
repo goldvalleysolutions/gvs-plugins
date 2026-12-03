@@ -103,7 +103,7 @@ Do this once. It takes about ten minutes, most of it waiting for downloads. Pick
 
 - `uv --version` prints `uv` and a number, for example `uv 0.13.9`. Any recent version is fine.
 - `python3 --version` (Mac) or `python --version` (Windows) prints `Python` and a number. If it is between 3.10 and 3.14, your own Python would work too. If it is older, newer or missing, nothing is wrong: Bookkeeper uses the copy `uv` downloaded in step 6.
-- In Claude Code, `/mcp` shows `librarian` as connected. In the desktop app, the connector list shows it. If it shows as failed right after you install, wait a minute and restart Claude: the very first start can take a minute or two while `uv` fetches what the connector needs.
+- In Claude Code, `/mcp` shows `bookkeeper` as connected. In the desktop app, the connector list shows it. If it shows as failed right after you install, wait a minute and restart Claude: the very first start can take a minute or two while `uv` fetches what the connector needs.
 
 ### The first time you use it
 
