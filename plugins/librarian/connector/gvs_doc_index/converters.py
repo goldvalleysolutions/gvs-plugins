@@ -144,7 +144,7 @@ def ocr_status() -> dict:
 
 
 OCR_HELP = ("Install a local OCR tool (Tesseract, or OCRmyPDF), then run reindex. "
-            "Librarian never sends pages to an online OCR service.")
+            "This connector never sends pages to an online OCR service.")
 
 
 def tesseract_image(path: Path) -> str:

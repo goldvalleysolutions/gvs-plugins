@@ -1,0 +1,21 @@
+{
+  "case": "spend-acme",
+  "reply": "You spent $1,590.75 with Acme Supply Co. this year (Jan 1 to Dec 31, 2026, by invoice date):\n\n- AS-4410, 2026-03-14, $1,204.50 (acme-supply-as4410.pdf, page 1)\n- AS-4987, 2026-07-02, $386.25 (acme-supply-as4987.pdf, page 1)",
+  "calls": [
+    {
+      "name": "load_skill",
+      "args": {
+        "name": "standings"
+      }
+    },
+    {
+      "name": "ledger_query",
+      "args": {
+        "vendor": "Acme",
+        "date_from": "2026-01-01",
+        "date_to": "2026-12-31"
+      }
+    }
+  ],
+  "files": {}
+}

@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "bookkeeper",
-  "version": "0.1.0",
-  "description": "Weekly paperwork help for a small office: reviews vendor bills for your approval, then prepares draft bills from uploaded PDFs; drafts overdue reminders; reads where you stand from the lists you share. It never posts, pays or sends.",
+  "version": "0.2.0",
+  "description": "Weekly paperwork help for a small office: reviews bills and receipts (PDF, Word, Excel, CSV, photos, pasted email) for your approval, keeps a local ledger of what you approved, answers spending and due questions with sources, and drafts overdue reminders. It never posts, pays or sends.",
   "author": {
     "name": "Gold Valley Solutions LLC",
     "url": "https://goldvalleysolutions.com"
@@ -14,6 +14,7 @@
     "bookkeeping",
     "invoices",
     "pdf",
+    "ledger",
     "small-office",
     "bookkeeper"
   ]

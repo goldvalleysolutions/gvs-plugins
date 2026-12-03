@@ -61,13 +61,13 @@ def _cell(s: str) -> str:
 class Library:
     def __init__(self, workspace: Path, notes_dir: str, models: ModelManager,
                  protected: list[Path] | None = None, db_name: str = "library.sqlite",
-                 catalog_name: str = "index.md"):
+                 catalog_name: str | None = "index.md"):
         self.workspace = workspace.expanduser().resolve()
         self.notes = self.workspace / notes_dir
         self.notes_rel = notes_dir
         self.models = models
         self.db_path = self.notes / db_name
-        self.catalog = self.notes / catalog_name
+        self.catalog = self.notes / catalog_name if catalog_name else None
         self.protected = [p.resolve() for p in (protected or [])]
 
     # ------------------------------------------------------------ connection and schema
@@ -260,7 +260,7 @@ class Library:
                     "failed": [r for r in results if r["status"] == "failed"],
                     "not_found": missing, "model": self.models.status(),
                     "meaning_search": "ready" if embedded or self._all_embedded(db) else "pending",
-                    "catalog": self._location(self.catalog)}
+                    **({"catalog": self._location(self.catalog)} if self.catalog else {})}
         finally:
             db.close()
 
@@ -324,6 +324,8 @@ class Library:
             db.close()
 
     def sync_catalog(self, db) -> None:
+        if self.catalog is None:
+            return
         rows = []
         for r in db.execute("SELECT * FROM documents ORDER BY title COLLATE NOCASE"):
             if r["status"] == "indexed":

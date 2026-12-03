@@ -4,4 +4,4 @@ Shared by plugins that bundle a copy (see scripts/sync_shared.py). Nothing here 
 the plugin passes its name and notes folder when it starts the server.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

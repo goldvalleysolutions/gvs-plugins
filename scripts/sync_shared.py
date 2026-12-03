@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SHARED = ROOT / "shared" / "doc-index"
 # Plugins that bundle the shared connector.
-BUNDLES = ["librarian"]
+BUNDLES = ["librarian", "bookkeeper"]
 ITEMS = ["launch.py", "launch.py.lock", "gvs_doc_index"]
 IGNORE = shutil.ignore_patterns("__pycache__", "*.pyc")
 

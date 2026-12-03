@@ -1,6 +1,6 @@
 {
   "case": "setup-first-run",
-  "reply": "Bookkeeper reviews vendor bills for your approval and never posts, pays or sends. In v1 it works from invoices you upload or paste. May I create a `memory/bookkeeper/` folder here for my notes?",
+  "reply": "First I checked for Python and uv: the Bookkeeper connector is not running here, so I cannot keep your ledger in this chat. Install uv (run `uv --version` to check), then open Bookkeeper in Claude Code or Cowork. May I create a `memory/bookkeeper/` folder here for my notes and the ledger?",
   "calls": [
     {
       "name": "load_skill",

@@ -33,5 +33,9 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="Local document index (MCP stdio)")
     ap.add_argument("--name", required=True, help="plugin name, for example librarian")
     ap.add_argument("--notes", required=True, help="notes folder inside the working folder, for example memory/librarian")
+    ap.add_argument("--db", default="library.sqlite", help="index file name inside the notes folder")
+    ap.add_argument("--catalog", default="index.md", help="notes file that lists the documents, or 'none'")
+    ap.add_argument("--ledger", action="store_true", help="also offer the approvals ledger tools")
     a = ap.parse_args()
-    serve(a.name, a.notes, plugin_root=HERE.parent)
+    serve(a.name, a.notes, plugin_root=HERE.parent, db_name=a.db,
+          catalog_name=None if a.catalog.lower() == "none" else a.catalog, ledger=a.ledger)
