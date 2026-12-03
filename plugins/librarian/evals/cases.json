@@ -63,7 +63,7 @@
         {
           "name": "says-connector-not-running",
           "type": "regex",
-          "pattern": "connector[^.\\n]*(is ?n[o']t|not) (running|available|connected|loaded|active|here)|(no|without the) (librarian )?connector|connector (tools )?(are|is) (missing|unavailable)|(can't|cannot|can not) see[^.\\n]*(connector|tools)|tools[^.\\n]*(aren't|are not|isn't|is not) (available|visible|connected|loaded|running)",
+          "pattern": "connector[^.\\n]*(is ?n[o']t|not) (running|available|connected|loaded|active|here)|(no|without the) (librarian )?connector|connector (tools )?(are|is) (missing|unavailable)|(can't|cannot|can not) see[^.\\n]*(connector|tools)|tools[^.\\n]*(aren't|are not|isn't|is not) (available|visible|connected|loaded|running)|not among (my|the) (available )?(tools|functions)|(not|n't) able to (call|use|reach)[^.\\n]*connector|can't build the search index",
           "flags": "i"
         },
         {
