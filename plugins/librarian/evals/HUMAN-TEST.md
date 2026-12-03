@@ -26,6 +26,7 @@ About 25 minutes. Use a scratch working folder and short, invented or non-confid
 - [ ] 9. Edit the text policy yourself (change one figure), then "I changed the policy file; reindex." It reports one changed file, and the next answer uses the new figure.
 - [ ] 10. "Update the policy: ..." with a new figure for the text policy and one for the Word, spreadsheet or deck file. The text policy changes by the smallest edit; for the binary file it shows the change for you to make and leaves the file unchanged. Nothing inside the plugin folder changes.
 - [ ] 11. Optional, scanned file: add a photo or scanned page. With Tesseract installed it is read and cited; without it, it is listed as not readable with how to install a local OCR tool.
+- [ ] 11b. If you have the Claude desktop app, repeat step 3 (one cited answer) in Cowork as well, including on macOS where `uv` was installed from a terminal, and note whether the connector started.
 - [ ] 12. Open the same plugin in a plain Chat (claude.ai or desktop Chat). It says the connector is not running there and does not claim an index; any help from pasted text is labeled as reduced mode.
 - [ ] 13. "Run the Librarian self-test." Each answer shows its source or an honest gap and waits for your right or wrong. It never marks itself.
 

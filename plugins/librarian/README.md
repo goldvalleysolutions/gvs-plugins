@@ -55,7 +55,7 @@ Keep the office's documents searchable and answer questions from them, with a ci
 Librarian's search runs through a small connector that starts on your own computer:
 
 - **Claude Code:** works.
-- **Cowork:** works while the Claude desktop app is open on the computer that holds your documents.
+- **Cowork:** the connector starts while the Claude desktop app is open on the computer that holds your documents. If Librarian says it cannot reach the connector there, use Claude Code.
 - **Plain Chat** (claude.ai on the web, desktop Chat or mobile): the connector cannot start there. Librarian says so, and can still help from a few text files you share in the chat, clearly labeled as a reduced mode, not a search index.
 
 A scheduled reminder to review old documents needs a plan with scheduled tasks (Pro or higher); on any plan you can ask for the list by hand.
@@ -63,8 +63,8 @@ A scheduled reminder to review old documents needs a plan with scheduled tasks (
 ## Setting up the connector
 
 1. Install `uv`, a free tool that runs the connector and brings its own Python (3.10 to 3.14), so there is nothing else to install or manage.
-   - macOS or Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`
-   - Windows (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
+   - macOS or Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh` (or `brew install uv`)
+   - Windows (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"` (or `winget install --id=astral-sh.uv -e`)
 2. Quit and reopen Claude, then say "Set me up." Librarian checks that the connector is running. The very first start can take a minute or two while `uv` fetches what the connector needs; if it shows as failed, wait a minute and restart Claude.
 3. The first time, the connector downloads its search model once, about 127 MB, into a cache folder on your computer. After that it works offline, with no API key and no extra cost.
 4. Optional, for scanned pages and photos of documents: install Tesseract (or OCRmyPDF) so Librarian can read their text on your computer. Without one, those files are listed as not readable.
