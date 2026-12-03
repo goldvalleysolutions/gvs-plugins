@@ -30,6 +30,7 @@ It starts only where Claude can run a local program: **Claude Code**, or **Cowor
 - It needs `uv`, a free installer for Python tools. On macOS or Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`. On Windows (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`. Then fully quit and reopen Claude.
 - `uv` brings its own Python (3.10 to 3.14) the first time, so the user does not need to install Python or manage anything by hand.
 - In Claude Code, `/mcp` shows whether the `librarian` connector is connected. In the desktop app, the connector list shows it.
+- The very first start can take a minute or two while `uv` fetches Python and the connector's packages. If the connector shows as failed right after installing, wait a minute, then restart Claude.
 - If the computer cannot reach Hugging Face to download the search model, the model files can be copied into a folder and named with the `DOC_INDEX_MODEL_DIR` setting.
 
 ## Without the connector (plain Chat)

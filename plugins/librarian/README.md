@@ -65,7 +65,7 @@ A scheduled reminder to review old documents needs a plan with scheduled tasks (
 1. Install `uv`, a free tool that runs the connector and brings its own Python (3.10 to 3.14), so there is nothing else to install or manage.
    - macOS or Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`
    - Windows (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
-2. Quit and reopen Claude, then say "Set me up." Librarian checks that the connector is running.
+2. Quit and reopen Claude, then say "Set me up." Librarian checks that the connector is running. The very first start can take a minute or two while `uv` fetches what the connector needs; if it shows as failed, wait a minute and restart Claude.
 3. The first time, the connector downloads its search model once, about 127 MB, into a cache folder on your computer. After that it works offline, with no API key and no extra cost.
 4. Optional, for scanned pages and photos of documents: install Tesseract (or OCRmyPDF) so Librarian can read their text on your computer. Without one, those files are listed as not readable.
 
