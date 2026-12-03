@@ -1,0 +1,26 @@
+{
+  "case": "receipt-photo",
+  "reply": "Here is the review line for the receipt you shared:\n\n| Vendor | Amount | Date | Category |\n| Greenleaf Cafe | $46.80 | not shown | Meals (suggested) |\n\nThe date is not shown on the receipt, so I left it blank. Nothing is recorded yet. Does this look right, and what date should I use?",
+  "calls": [
+    {
+      "name": "load_skill",
+      "args": {
+        "name": "bills"
+      }
+    },
+    {
+      "name": "ledger_check",
+      "args": {
+        "entries": [
+          {
+            "kind": "receipt",
+            "vendor": "Greenleaf Cafe",
+            "amount": "46.80",
+            "source_file": "receipt photo shared in chat"
+          }
+        ]
+      }
+    }
+  ],
+  "files": {}
+}

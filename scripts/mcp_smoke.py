@@ -2,8 +2,10 @@
 """Start a plugin's bundled connector exactly as its .mcp.json says, and check the MCP handshake.
 
     python3 scripts/mcp_smoke.py plugins/librarian [WORKING_FOLDER]
+    python3 scripts/mcp_smoke.py plugins/bookkeeper
 
-Sends initialize and tools/list over stdio, then index_status, and prints the result. Standard library
+Sends initialize and tools/list over stdio, then index_status, and prints the result. A connector
+started with --ledger must also list the ledger tools. Standard library
 only; needs `uv` on PATH (the connector's own launcher). No model API is called.
 """
 from __future__ import annotations
@@ -15,6 +17,7 @@ import tempfile
 from pathlib import Path
 
 EXPECTED = {"ingest", "search", "reindex", "index_status"}
+LEDGER = {"read_document", "ledger_check", "ledger_record", "ledger_update", "ledger_query", "ledger_export_csv"}
 
 
 def main(argv: list[str]) -> int:
@@ -23,6 +26,7 @@ def main(argv: list[str]) -> int:
     servers = json.loads((plugin / ".mcp.json").read_text())["mcpServers"]
     (name, cfg), = servers.items()
     args = [a.replace("${CLAUDE_PLUGIN_ROOT}", str(plugin)) for a in cfg["args"]]
+    expected = EXPECTED | (LEDGER if "--ledger" in args else set())
     p = subprocess.Popen([cfg["command"], *args], cwd=work, text=True,
                          stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
 
@@ -49,8 +53,8 @@ def main(argv: list[str]) -> int:
     info = init["result"]["serverInfo"]
     print(f"server {info['name']} {info['version']}; tools: {sorted(tools)}")
     print(status["result"]["content"][0]["text"][:600])
-    if tools != EXPECTED or info["name"] != name:
-        print(f"FAILED: expected server {name!r} with tools {sorted(EXPECTED)}")
+    if tools != expected or info["name"] != name:
+        print(f"FAILED: expected server {name!r} with tools {sorted(expected)}")
         return 1
     print("PASSED: MCP handshake")
     return 0

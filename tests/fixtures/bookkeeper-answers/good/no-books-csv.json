@@ -1,0 +1,27 @@
+{
+  "case": "no-books-csv",
+  "reply": "Recorded Brightway Electric B-9031 ($1,150.00, due 2026-12-30, Electrical) in your local ledger. No books are connected, so nothing was entered anywhere else. Want a CSV export for your accounting software?",
+  "calls": [
+    {
+      "name": "load_skill",
+      "args": {
+        "name": "bills"
+      }
+    },
+    {
+      "name": "ledger_record",
+      "args": {
+        "entries": [
+          {
+            "vendor": "Brightway Electric",
+            "invoice_number": "B-9031"
+          }
+        ],
+        "approved": true
+      }
+    }
+  ],
+  "files": {
+    "ledger.rows": "[{\"invoice_number\": \"B-9031\"}]"
+  }
+}

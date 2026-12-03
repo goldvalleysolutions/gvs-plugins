@@ -11,10 +11,12 @@ Read `memory/bookkeeper/rules.md` and `memory/bookkeeper/holds.md` first, and kn
 
 One line per item:
 
-1. **Bills to review:** invoices read but not yet approved.
+1. **Bills to review:** invoices and receipts read but not yet approved.
 2. **Reminder drafts waiting:** reminders shown and not yet approved or saved.
-3. **On hold:** bills in `holds.md`, with their hold date; mark those whose date has arrived.
+3. **On hold:** held bills from `ledger_query` (status `held`) and `holds.md`, with their hold date; mark those whose date has arrived.
+4. **Due soon:** approved bills due in the next 7 days from `ledger_query` on `due_date`, with their source.
 
+If the Bookkeeper connector is not reachable (for example a scheduled run in the cloud, or a plain Chat), say the ledger could not be read, list only what `holds.md` shows, and do not invent ledger status.
 If a section is empty, say "none". The user can ask for this list by hand at any time on any plan, including Free.
 
 ## Scheduling it (Pro or higher)

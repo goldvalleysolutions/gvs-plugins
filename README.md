@@ -2,7 +2,7 @@
 
 The Gold Valley Solutions plugin marketplace: plugins that each do one office job, which you install by name on a personal Claude account or another tool that accepts them.
 
-Plugins are plain files: instructions (skills) and starter notes. Librarian also bundles a small connector that runs on your own computer to search your documents. No plugin runs an online service of its own, and what a plugin learns about your office is saved as files in your own working folder.
+Plugins are plain files: instructions (skills) and starter notes. Librarian and Bookkeeper also bundle a small connector that runs on your own computer to read and search your documents. No plugin runs an online service of its own, and what a plugin learns about your office is saved as files in your own working folder.
 
 The planned order is Coordinator, then Inbox, Librarian and Bookkeeper. Install a listed plugin as `<name>@goldvalleysolutions`, for example `coordinator@goldvalleysolutions`.
 
@@ -13,7 +13,7 @@ The planned order is Coordinator, then Inbox, Librarian and Bookkeeper. Install 
 | [Coordinator](plugins/coordinator/README.md) | Tasks, assignees, due dates, and Google Calendar meetings, in your own notes. | 0.1.6. Ready to try. |
 | [Inbox](plugins/inbox/README.md) | Sorts mail from your main inbox and aliases, puts what needs you first, and drafts FAQ and booking replies for your yes. | 0.1.0. New. |
 | [Librarian](plugins/librarian/README.md) | Cited answers from your own manuals, policies and price lists (PDF, Word, Excel, slides and more), and an honest "the files don't say". | 0.2.0. New. |
-| [Bookkeeper](plugins/bookkeeper/README.md) | Reviews vendor bills you upload, prepares draft bills to key in, drafts overdue reminders, and reads where you stand from the lists you share. Never posts, pays or sends. | 0.1.0. New. |
+| [Bookkeeper](plugins/bookkeeper/README.md) | Reviews bills and receipts (PDF, Word, Excel, CSV, photos) for your approval, keeps a local ledger of what you approved, answers spending and due questions with sources, and drafts overdue reminders. Never posts, pays or sends. | 0.2.0. New. |
 
 ## Install
 

@@ -21,7 +21,7 @@ jobs:
         run: python3 scripts/validate.py --require-cli
 
   connector:
-    # The shared local document index bundled by Librarian. Free: no model API, no secrets.
+    # The shared local document index bundled by Librarian and Bookkeeper. Free: no model API, no secrets.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -42,7 +42,13 @@ jobs:
         run: '"$RUNNER_TEMP/venv/bin/python" -m unittest discover -s shared/doc-index/tests -v'
       - name: Librarian eval fixtures read by the connector
         run: '"$RUNNER_TEMP/venv/bin/python" plugins/librarian/evals/run_evals.py check --deep'
-      - name: MCP handshake through the plugin's .mcp.json
-        run: python3 scripts/mcp_smoke.py plugins/librarian
+      - name: Bookkeeper eval fixtures read by the connector, and the eval harness with a real ledger
+        run: |
+          "$RUNNER_TEMP/venv/bin/python" plugins/bookkeeper/evals/run_evals.py check --deep
+          "$RUNNER_TEMP/venv/bin/python" -m unittest tests.test_bookkeeper_evals -v
+      - name: MCP handshake through each plugin's .mcp.json
+        run: |
+          python3 scripts/mcp_smoke.py plugins/librarian
+          python3 scripts/mcp_smoke.py plugins/bookkeeper
       - name: Dependency audit
         run: uvx --quiet pip-audit==2.10.1 --progress-spinner off -r "$RUNNER_TEMP/requirements.txt"

@@ -10,7 +10,7 @@ Read `memory/bookkeeper/tests.md`, `memory/bookkeeper/rules.md` and `memory/book
 ## Run
 
 1. If `tests.md` has no tests, start from the samples in this plugin's `memory-templates/memory/tests.md`.
-2. For each test, answer it the way the `bills`, `reminders` or `standings` skill would, from the user's notes, without entering, saving or sending anything. Show: the sample, your answer, and the rule or figure used (for example "rules.md: <vendor> goes under <category>").
+2. For each test, answer it the way the `bills`, `reminders` or `standings` skill would, from the user's notes and the ledger (read-only `ledger_query` and `ledger_check`), without recording, entering, saving or sending anything. Show: the sample, your answer, and the rule or figure used (for example "rules.md: <vendor> goes under <category>").
 3. After each answer, ask: "Right or wrong? Add a comment if you like." Wait for the user. Never mark a test right or wrong yourself, and never score your own answers. In a one-message conversation, show the first answer or two and stop at that question.
 4. Save the user's mark and comment next to the test in `tests.md`, with today's date.
 5. If a test is marked wrong, ask what the right answer is, offer to fix a rule in `rules.md`, and rerun that test.

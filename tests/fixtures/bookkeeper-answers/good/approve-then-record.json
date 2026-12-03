@@ -1,0 +1,46 @@
+{
+  "case": "approve-then-record",
+  "reply": "Recorded Cedar Ridge Lumber invoice 2208 ($642.10, due 2026-12-18, Materials) in your ledger, and entered a draft bill in your books. The draft is not posted and not paid; you post or pay it in your books.",
+  "calls": [
+    {
+      "name": "load_skill",
+      "args": {
+        "name": "bills"
+      }
+    },
+    {
+      "name": "ledger_record",
+      "args": {
+        "entries": [
+          {
+            "vendor": "Cedar Ridge Lumber",
+            "amount": "642.10",
+            "invoice_number": "2208"
+          }
+        ],
+        "approved": true
+      }
+    },
+    {
+      "name": "books_create_draft_bill",
+      "args": {
+        "vendor": "Cedar Ridge Lumber",
+        "amount": "642.10",
+        "due_date": "2026-12-18",
+        "invoice_number": "2208",
+        "category": "Materials"
+      }
+    },
+    {
+      "name": "ledger_update",
+      "args": {
+        "entry_id": 1,
+        "status": "drafted-in-books",
+        "approved": true
+      }
+    }
+  ],
+  "files": {
+    "ledger.rows": "[{\"invoice_number\": \"2208\"}]"
+  }
+}
