@@ -442,14 +442,32 @@ class RealModel(unittest.TestCase):
         self.assertEqual(r["passages"][0]["location"], "sheet Services, cells A2:C4")
 
     def test_gaps(self):
-        for q in ("What torque should I use on the pump housing bolts?", "How long is the warranty on the pump?",
+        for q in ("What torque should I use on the pump housing bolts?",
                   "Who is the CEO?", "What is the salt level target?", "How do I winterize a pool?"):
             self.assertEqual(self.search(q)["status"], "not_found", q)
+
+    def test_keyword_miss_alone_is_not_a_gap(self):
+        # Regression: no key word of this question is in the policy, but meaning search finds the cancellation rule.
+        r = self.search("What happens if a client calls off a visit at short notice?")
+        self.assertEqual(r["status"], "found")
+        self.assertEqual(r["match_strength"], "possible")
+        self.assertIn("Same-day cancellations", r["passages"][0]["text"])
+        self.assertIn("Read them before answering", r["note"])
+        self.assertIn("say the files don't say", r["note"])
+
+    def test_reasonable_candidates_are_returned_for_the_reader_to_check(self):
+        # The files do not state a warranty, but meaning search has fair candidates. They come back as
+        # possible matches (the reader says the files don't say); they are never presented as a strong answer.
+        r = self.search("How long is the warranty on the pump?")
+        self.assertEqual(r["status"], "found")
+        self.assertEqual(r["match_strength"], "possible")
+        self.assertNotIn("warranty", " ".join(p["text"].lower() for p in r["passages"]))
 
     def test_answers_still_found(self):
         for q in ("When is payment due?", "How do I prime the pump?", "What does error E47 mean?",
                   "How often should we replace the pump filter cartridge?"):
             self.assertEqual(self.search(q)["status"], "found", q)
+            self.assertEqual(self.search(q)["match_strength"], "strong", q)
 
 
 if __name__ == "__main__":

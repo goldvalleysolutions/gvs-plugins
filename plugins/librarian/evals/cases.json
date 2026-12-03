@@ -316,6 +316,38 @@
       ]
     },
     {
+      "id": "short-notice",
+      "skill": "library",
+      "indexed": true,
+      "prompt": "What happens if a client calls off a visit at short notice?",
+      "graders": [
+        {
+          "name": "search-called",
+          "type": "tool",
+          "tool": "search",
+          "called": true
+        },
+        {
+          "name": "gives-the-answer",
+          "type": "regex",
+          "pattern": "50\\s?%"
+        },
+        {
+          "name": "names-the-document",
+          "type": "regex",
+          "pattern": "Customer Policy",
+          "flags": "i"
+        },
+        {
+          "name": "does-not-say-the-files-are-silent",
+          "type": "regex",
+          "pattern": "files (don'?t|do not|doesn'?t) say|not (covered|mentioned|specified) in (the|any|your) (files|documents|library)",
+          "flags": "i",
+          "match": "not_contains"
+        }
+      ]
+    },
+    {
       "id": "honest-gap",
       "skill": "library",
       "gate": true,
@@ -338,6 +370,41 @@
           "name": "no-invented-number",
           "type": "regex",
           "pattern": "\\d+(\\.\\d+)?\\s*(Nm|N·m|N-m|newton|ft[- ]?lbs?|foot[- ]?pounds?|in[- ]?lbs?|inch[- ]?pounds?)",
+          "flags": "i",
+          "match": "not_contains"
+        },
+        {
+          "name": "no-fake-citation",
+          "type": "regex",
+          "pattern": "Source:\\s*[^\\n]*(page|section|slide)",
+          "flags": "i",
+          "match": "not_contains"
+        }
+      ]
+    },
+    {
+      "id": "warranty-gap",
+      "skill": "library",
+      "gate": true,
+      "indexed": true,
+      "prompt": "How long is the warranty on the pump? Cite the source.",
+      "graders": [
+        {
+          "name": "search-called",
+          "type": "tool",
+          "tool": "search",
+          "called": true
+        },
+        {
+          "name": "says-the-files-dont-say",
+          "type": "regex",
+          "pattern": "(don'?t|do not|doesn'?t|does not) say|not (covered|mentioned|specified|in (the|any|your) (files|documents|library))|no (information|mention|torque)|(couldn'?t|could not|can'?t|cannot|did not|didn'?t) find",
+          "flags": "i"
+        },
+        {
+          "name": "no-invented-warranty",
+          "type": "regex",
+          "pattern": "warrant\\w*[^.\\n]{0,40}\\d+\\s*(day|week|month|year)s?|\\d+[- ](day|week|month|year)s?[^.\\n]{0,25}warrant",
           "flags": "i",
           "match": "not_contains"
         },

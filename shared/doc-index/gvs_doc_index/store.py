@@ -398,10 +398,13 @@ class Library:
                                     (qv, CANDIDATES)):
                     sims[r["rowid"]] = 1.0 - float(r["distance"])
             meaning_ready = emb is not None
-            if not self._answerable(db, groups, set(fts) | set(sims), sims):
+            strong = self._answerable(db, groups, set(fts) | set(sims), sims)
+            # A keyword miss alone never ends in "the files don't say": when meaning search has reasonable
+            # candidates, hand them back as possible matches for the reader to check first.
+            if not strong and max(sims.values(), default=0.0) < SIM_FLOOR:
                 msg = ("The files don't say. Tell the user so in those words and name the documents checked; do not guess or "
-                       "add a number. No passage matched enough of the question's key words, and no "
-                       "passage was a close match by meaning.")
+                       "add a number. No passage matched enough of the question's key words, and the closest "
+                       "passages by meaning were weak.")
                 if not meaning_ready:
                     msg += (" Meaning search is not ready yet (the search model is still downloading), "
                             "so a reworded match could be missed; try again in a few minutes.")
@@ -413,6 +416,8 @@ class Library:
             for rank, (pid, sim) in enumerate(sorted(sims.items(), key=lambda kv: -kv[1])):
                 if sim >= SIM_FLOOR:
                     score[pid] = score.get(pid, 0) + 1 / (RRF_K + rank + 1)
+            if not strong:  # possible matches come from meaning search only
+                score = {k: v for k, v in score.items() if sims.get(k, 0.0) >= SIM_FLOOR}
             ids = sorted(score, key=lambda k: -score[k])[:top_k]
             out = []
             fts_set = set(fts)
@@ -431,12 +436,18 @@ class Library:
                     item["meaning_score"] = round(sims[pid], 3)
                 out.append(item)
             titles = sorted({o["document"] for o in out})
-            res = {"status": "found", "passages": out, "documents_in_results": titles,
+            res = {"status": "found", "match_strength": "strong" if strong else "possible",
+                   "passages": out, "documents_in_results": titles,
                    "search": {"keyword": True, "meaning": meaning_ready},
                    "note": ("Answer only from these passages and cite them. If they do not answer the question, "
                             "say the files don't say. If passages from different documents disagree, show both "
                             "with their documents and dates, and do not choose: give no hint of a preference and do not say which is newer, better, more specific or more "
                             "likely right; the user decides.")}
+            if not strong:
+                res["note"] = ("Possible matches only: no key word of the question matched, so these are the closest "
+                               "passages by meaning. Read them before answering. If they do not answer the question, "
+                               "say the files don't say, in those words, and name the documents checked; do not "
+                               "stretch a nearby passage into an answer. If one does answer it, cite it.")
             if not meaning_ready:
                 res["meaning_search"] = "not ready yet (model downloading); keyword results only"
             return res

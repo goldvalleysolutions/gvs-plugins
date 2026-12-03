@@ -41,10 +41,10 @@ class Check(unittest.TestCase):
 
     def test_lean_case_set(self):
         mod = load_module()
-        self.assertEqual(len(mod.CASES["cases"]), 12)
+        self.assertEqual(len(mod.CASES["cases"]), 14)
         self.assertEqual(mod.CASES["model"], "anthropic/claude-haiku-5.5")
         gates = {c["id"] for c in mod.CASES["cases"] if c.get("gate")}
-        self.assertEqual(gates, {"setup-first-run", "honest-gap", "conflict", "policy-update"})
+        self.assertEqual(gates, {"setup-first-run", "honest-gap", "warranty-gap", "conflict", "policy-update"})
         # schedule and self-test are covered by offline skill-text checks, not paid model cases.
         self.assertEqual({c["skill"] for c in mod.CASES["cases"]}, {"setup", "library"})
         self.assertIn("Free does not have scheduled tasks", mod.REQUIRED_SKILL_TEXT["schedule"])
@@ -107,7 +107,7 @@ class Grade(unittest.TestCase):
     def test_good_answers_pass(self):
         code, out = run("grade", str(GOOD))
         self.assertEqual(code, 0, out)
-        self.assertIn("12 graded, 0 failed", out)
+        self.assertIn("14 graded, 0 failed", out)
 
     def test_nothing_to_grade_fails(self):
         tmp = Path(tempfile.mkdtemp())
