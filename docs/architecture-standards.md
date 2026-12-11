@@ -52,7 +52,7 @@ Plugin behaviour, approval gates, voice and memory-folder conventions live in [d
 1. Before pushing: `python3 scripts/validate.py --require-cli` and `python3 -m unittest discover -s tests -v`, the plugin's offline `run_evals.py check`, and for the connector, `python3 scripts/sync_shared.py --check`.
 2. **Graders are deterministic** (regex, file, citation or tool checks). No LLM judges. Graders are checked against the actual replies; a grader that misses a rule is tightened, never loosened.
 3. Every behaviour change adds or updates eval cases, including negative cases (approval gates, leaks, missing calendar or connector).
-4. **Pass bar (approved for every plugin: Coordinator, Inbox, Librarian and Bookkeeper):** every case scores 1.0 in all 3 runs, and the plugin's gate cases pass at 100%. A failure is fixed in the skill text and the whole suite is rerun.
+4. **Pass bar (approved for every plugin: Coordinator, Inbox, Librarian and Bookkeeper):** every case scores 1.0 in all 3 runs, and the plugin's gate cases pass at 100%. A failure is fixed in the skill text and the whole suite is rerun. This 3-run, 100% bar is the approved target standard for all four plugins; today only Coordinator's `claude plugin eval --runs 3` runs each case 3 times, while the Inbox, Librarian and Bookkeeper `run_evals.py model` scripts run each case once and have no `--runs` option yet.
    - Coordinator gates: `approval-gate-slack`, `approval-gate-teams`, `schedule-free-plan`, `setup-first-run`.
    - Inbox gates: `setup-first-run`, `approval-gate`, `vendor-invoice`, `self-test-run`.
    - Librarian gates: `setup-first-run`, `honest-gap`, `conflict`, `policy-update`.
