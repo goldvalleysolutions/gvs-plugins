@@ -61,10 +61,10 @@ Questions? Use the contact form on our website: [goldvalleysolutions.com/#contac
 Plans and limits are Anthropic's and can change.
 
 - Plugins work on the Claude Free plan. You can add this marketplace and upload a plugin zip.
-- Free allows one custom connector and does not include scheduled tasks. These plugins keep their notes in local files and do not need a custom connector.
+- Free allows one custom connector and does not include scheduled tasks. None of these plugins needs a custom connector. Coordinator and Inbox are skills and notes. Librarian and Bookkeeper also include a small connector that runs on your own computer with `uv` and Python. It starts only in the Claude desktop app (or Claude Code) on a paid plan, so on Free, Librarian and Bookkeeper work only in a reduced mode in chat.
 - A scheduled task (for example a morning "needs you" list) needs Pro or higher. On Free you ask by hand.
-- Claude Code can install a plugin from this marketplace as shown above.
-- These plugins are skills and notes, so they load in chat as well as in Cowork and Claude Code.
+- Claude Code can install a plugin from this marketplace as shown above. Claude Code comes with paid plans, not Free.
+- Coordinator and Inbox are skills and notes, so they load in chat as well as in the Claude desktop app and Claude Code. Saving their notes as files takes a working folder, which the Claude desktop app (or Claude Code) gives you on a paid plan; in plain chat they show you the file text to save yourself. Librarian and Bookkeeper load their skills in chat too, but their connector, which searches documents and keeps the ledger, starts only in the Claude desktop app (or Claude Code) on a paid plan.
 
 ## Other tools
 

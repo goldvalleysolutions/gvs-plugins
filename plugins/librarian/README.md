@@ -65,10 +65,14 @@ Keep the office's documents searchable and answer questions from them, with a ci
 Librarian's search runs through a small connector that starts on your own computer:
 
 - **Claude Code:** works.
-- **Cowork:** the connector starts while the Claude desktop app is open on the computer that holds your documents. If Librarian says it cannot reach the connector there, use Claude Code.
+- **Claude desktop app:** the connector runs on your computer on a paid plan. It starts while the Claude desktop app is open on the computer that holds your documents. If Librarian says it cannot reach the connector there, use Claude Code.
 - **Plain Chat** (claude.ai on the web, desktop Chat or mobile): the connector cannot start there. Librarian says so, and can still help from a few text files you share in the chat, clearly labeled as a reduced mode, not a search index.
 
 A scheduled reminder to review old documents needs a plan with scheduled tasks (Pro or higher); on any plan you can ask for the list by hand.
+
+## Plans
+
+Librarian's full search runs in the Claude desktop app (or Claude Code) on a paid plan, plus `uv` and Python on your computer. On Free you can install Librarian and use it in plain chat, but only in the reduced mode: answers from a few text files you share in the chat, clearly labeled, with no search index. A scheduled reminder needs Pro or higher; on any plan you can ask for the list by hand.
 
 ## Setting up the connector
 
