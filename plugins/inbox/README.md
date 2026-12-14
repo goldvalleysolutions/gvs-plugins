@@ -30,13 +30,13 @@ Mail help for a small office, on personal Claude (Free or Pro). Inbox reads the 
 
 ## Plans
 
-Works on Claude Free. Inbox reads mail through Claude's Gmail connector (Customize > Connectors) and needs no custom connector. Check that Gmail appears in your Connectors list; if it does not, you can paste mail into the chat. If a Gmail draft cannot be saved, Inbox hands you the text to copy. A scheduled "needs you" list needs Pro or higher; on Free you ask for the list by hand.
+Works on Claude Free, in chat. Inbox reads mail through Claude's Gmail connector (Customize > Connectors), which is available on Free, and needs no custom connector. Check that Gmail appears in your Connectors list; if it does not, you can paste mail into the chat. If a Gmail draft cannot be saved, Inbox hands you the text to copy. On Free, plain chat has no working folder, so Inbox shows you its notes as text to save yourself; saving them as files takes the Claude desktop app (or Claude Code) on a paid plan. A scheduled "needs you" list needs Pro or higher; on Free you ask for the list by hand.
 
 One connected inbox; forward other addresses into it.
 
 ## Where your notes live
 
-Inbox writes plain files in your working folder under `memory/inbox/` (`accounts.md`, `rules.md`, `faq.md`, `tests.md`, `CLAUDE.md`). You can open and edit them. The plugin's own files are read-only. Saving files needs a session that has a working folder (Cowork project or Claude Code). In a plain chat with no folder, Inbox says so and shows you the file text to save yourself.
+Inbox writes plain files in your working folder under `memory/inbox/` (`accounts.md`, `rules.md`, `faq.md`, `tests.md`, `CLAUDE.md`). You can open and edit them. The plugin's own files are read-only. Saving files needs a session that has a working folder (a project in the Claude desktop app or Claude Code). In a plain chat with no folder, Inbox says so and shows you the file text to save yourself.
 
 ## Install
 

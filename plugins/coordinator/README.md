@@ -29,11 +29,11 @@ Basic task and calendar coordination for a small office, on personal Claude (Fre
 
 ## Plans
 
-Works on Claude Free. Free's limits: one custom connector and no scheduled tasks. Coordinator keeps its notes in local files and needs no custom connector. A scheduled "needs you" list needs Pro or higher; on Free you ask for the list by hand.
+Works on Claude Free, in chat. Free's limits: one custom connector and no scheduled tasks. Coordinator needs no custom connector. On Free, plain chat has no working folder, so Coordinator shows you its notes as text to save yourself; saving them as files takes the Claude desktop app (or Claude Code) on a paid plan. A scheduled "needs you" list needs Pro or higher; on Free you ask for the list by hand.
 
 ## Where your notes live
 
-Coordinator writes plain files in your working folder under `memory/coordinator/` (`tasks.md`, `people.md`, `rules.md`, `tests.md`, `CLAUDE.md`). You can open and edit them. The plugin's own files are read-only. Saving files needs a session that has a working folder (Cowork project or Claude Code). In a plain chat with no folder, Coordinator says so and shows you the file text to save yourself.
+Coordinator writes plain files in your working folder under `memory/coordinator/` (`tasks.md`, `people.md`, `rules.md`, `tests.md`, `CLAUDE.md`). You can open and edit them. The plugin's own files are read-only. Saving files needs a session that has a working folder (a project in the Claude desktop app or Claude Code). In a plain chat with no folder, Coordinator says so and shows you the file text to save yourself.
 
 ## Install
 
