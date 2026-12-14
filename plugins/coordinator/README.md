@@ -33,7 +33,7 @@ Works on Claude Free, in chat. Free's limits: one custom connector and no schedu
 
 ## Where your notes live
 
-Coordinator writes plain files in your working folder under `memory/coordinator/` (`tasks.md`, `people.md`, `rules.md`, `tests.md`, `CLAUDE.md`). You can open and edit them. The plugin's own files are read-only. Saving files needs a session that has a working folder (Cowork project or Claude Code). In a plain chat with no folder, Coordinator says so and shows you the file text to save yourself.
+Coordinator writes plain files in your working folder under `memory/coordinator/` (`tasks.md`, `people.md`, `rules.md`, `tests.md`, `CLAUDE.md`). You can open and edit them. The plugin's own files are read-only. Saving files needs a session that has a working folder (a project in the Claude desktop app or Claude Code). In a plain chat with no folder, Coordinator says so and shows you the file text to save yourself.
 
 ## Install
 

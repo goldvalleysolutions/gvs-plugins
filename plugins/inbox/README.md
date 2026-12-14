@@ -36,7 +36,7 @@ One connected inbox; forward other addresses into it.
 
 ## Where your notes live
 
-Inbox writes plain files in your working folder under `memory/inbox/` (`accounts.md`, `rules.md`, `faq.md`, `tests.md`, `CLAUDE.md`). You can open and edit them. The plugin's own files are read-only. Saving files needs a session that has a working folder (Cowork project or Claude Code). In a plain chat with no folder, Inbox says so and shows you the file text to save yourself.
+Inbox writes plain files in your working folder under `memory/inbox/` (`accounts.md`, `rules.md`, `faq.md`, `tests.md`, `CLAUDE.md`). You can open and edit them. The plugin's own files are read-only. Saving files needs a session that has a working folder (a project in the Claude desktop app or Claude Code). In a plain chat with no folder, Inbox says so and shows you the file text to save yourself.
 
 ## Install
 

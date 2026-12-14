@@ -70,7 +70,7 @@ Weekly paperwork: take in vendor bills, receipts and expenses from the files you
 Bookkeeper's ledger and search run through a small connector that starts on your own computer:
 
 - **Claude Code:** works.
-- **Cowork:** the connector starts while the Claude desktop app is open on the computer that holds your files. If Bookkeeper says it cannot reach the connector there, use Claude Code.
+- **Claude desktop app:** the connector runs on your computer on a paid plan. It starts while the Claude desktop app is open on the computer that holds your files. If Bookkeeper says it cannot reach the connector there, use Claude Code.
 - **Plain Chat** (claude.ai on the web, desktop Chat or mobile): the connector cannot start there. Bookkeeper says so, can still review an invoice or receipt you share in the chat, labeled as a reduced mode, and does not pretend anything was recorded.
 
 A scheduled "needs you" list needs a plan with scheduled tasks (Pro or higher); on any plan you can ask for the list by hand. Check that Gmail appears in your Connectors list if you want reminder drafts saved there; if it does not, Bookkeeper hands you the text to copy.
@@ -124,7 +124,7 @@ Optional, for scanned bills and receipt photos saved in a folder: install Tesser
 
 ## Where your notes live
 
-Bookkeeper writes plain files in your working folder under `memory/bookkeeper/` (`rules.md`, `holds.md`, `tests.md`, `CLAUDE.md`) next to the ledger, and CSV exports in `memory/bookkeeper/exports/`. You can open and edit the notes. The plugin's own files are read-only. Saving files needs a session with a working folder (a Cowork project or Claude Code).
+Bookkeeper writes plain files in your working folder under `memory/bookkeeper/` (`rules.md`, `holds.md`, `tests.md`, `CLAUDE.md`) next to the ledger, and CSV exports in `memory/bookkeeper/exports/`. You can open and edit the notes. The plugin's own files are read-only. Saving files needs a session with a working folder (a project in the Claude desktop app or Claude Code).
 
 ## Install
 
