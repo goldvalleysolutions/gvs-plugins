@@ -29,7 +29,7 @@ Basic task and calendar coordination for a small office, on personal Claude (Fre
 
 ## Plans
 
-Works on Claude Free. Free's limits: one custom connector and no scheduled tasks. Coordinator keeps its notes in local files and needs no custom connector. A scheduled "needs you" list needs Pro or higher; on Free you ask for the list by hand.
+Works on Claude Free, in chat. Free's limits: one custom connector and no scheduled tasks. Coordinator needs no custom connector. On Free, plain chat has no working folder, so Coordinator shows you its notes as text to save yourself; saving them as files takes the Claude desktop app (or Claude Code) on a paid plan. A scheduled "needs you" list needs Pro or higher; on Free you ask for the list by hand.
 
 ## Where your notes live
 

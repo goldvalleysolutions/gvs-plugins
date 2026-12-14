@@ -75,6 +75,10 @@ Bookkeeper's ledger and search run through a small connector that starts on your
 
 A scheduled "needs you" list needs a plan with scheduled tasks (Pro or higher); on any plan you can ask for the list by hand. Check that Gmail appears in your Connectors list if you want reminder drafts saved there; if it does not, Bookkeeper hands you the text to copy.
 
+## Plans
+
+Bookkeeper's ledger runs in the Claude desktop app (or Claude Code) on a paid plan, plus `uv` and Python on your computer. On Free you can install Bookkeeper and use it in plain chat, but only in the reduced mode: it can review an invoice or receipt you share in the chat, clearly labeled, and nothing is recorded in a ledger. A scheduled "needs you" list needs Pro or higher; on any plan you can ask for the list by hand.
+
 ## Setting up the connector
 
 Do this once. It takes about ten minutes, most of it waiting for downloads. Pick your computer.

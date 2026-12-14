@@ -70,6 +70,10 @@ Librarian's search runs through a small connector that starts on your own comput
 
 A scheduled reminder to review old documents needs a plan with scheduled tasks (Pro or higher); on any plan you can ask for the list by hand.
 
+## Plans
+
+Librarian's full search runs in the Claude desktop app (or Claude Code) on a paid plan, plus `uv` and Python on your computer. On Free you can install Librarian and use it in plain chat, but only in the reduced mode: answers from a few text files you share in the chat, clearly labeled, with no search index. A scheduled reminder needs Pro or higher; on any plan you can ask for the list by hand.
+
 ## Setting up the connector
 
 Do this once. It takes about ten minutes, most of it waiting for downloads. Pick your computer.
