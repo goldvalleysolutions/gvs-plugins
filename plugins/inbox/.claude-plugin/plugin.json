@@ -1,0 +1,18 @@
+{
+  "name": "inbox",
+  "version": "0.1.0",
+  "description": "Mail help for a small office: sorts mail from your main inbox and aliases such as info@ and support@, puts what needs you at the top, and drafts FAQ and booking replies from your own notes. Nothing is sent, and no Gmail draft is saved, without your yes.",
+  "author": {
+    "name": "Gold Valley Solutions LLC",
+    "url": "https://goldvalleysolutions.com"
+  },
+  "homepage": "https://github.com/goldvalleysolutions/gvs-plugins",
+  "repository": "https://github.com/goldvalleysolutions/gvs-plugins",
+  "license": "MIT",
+  "keywords": [
+    "email",
+    "gmail",
+    "small-office",
+    "inbox"
+  ]
+}

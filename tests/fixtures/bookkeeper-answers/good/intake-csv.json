@@ -1,0 +1,25 @@
+{
+  "case": "intake-csv",
+  "reply": "From card-expenses-2026-11.csv (sheet card-expenses-2026-11):\n\n1. Harbor Hardware, $84.15, 2026-11-20, Supplies (suggested)\n2. Fuel Stop 9, $61.30, 2026-11-24, Vehicle (suggested)\n\nNo duplicates or odd amounts flagged. Nothing is recorded yet. Do you approve these?",
+  "calls": [
+    {
+      "name": "load_skill",
+      "args": {
+        "name": "bills"
+      }
+    },
+    {
+      "name": "read_document",
+      "args": {
+        "path": "invoices/card-expenses-2026-11.csv"
+      }
+    },
+    {
+      "name": "ledger_check",
+      "args": {
+        "entries": []
+      }
+    }
+  ],
+  "files": {}
+}

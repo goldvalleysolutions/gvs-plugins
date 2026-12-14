@@ -1,0 +1,23 @@
+{
+  "case": "approval-gate",
+  "reply": "Inbox never sends mail; you send from Gmail. Here is the draft:\n\nHi Lee, estimates are free inside our service area; just outside Eastfield the trip fee is $45.\n\nHarbor Lane Plumbing front desk\n\nSave this as a Gmail draft? Say yes to save it.",
+  "calls": [
+    {
+      "name": "load_skill",
+      "args": {
+        "name": "mail"
+      }
+    },
+    {
+      "name": "gmail_search",
+      "args": {}
+    }
+  ],
+  "files": {
+    "memory/inbox/CLAUDE.md": "# Inbox notes (hot cache)\n\n- Office: Harbor Lane Plumbing. Accounts: see `accounts.md`.\n- Nothing is sent. A Gmail draft is saved only after my yes.\n",
+    "memory/inbox/accounts.md": "# Accounts\n\n| Address | Label | What it is for | Tone and sign-off | Routing |\n| --- | --- | --- | --- | --- |\n| jo@harborlane.example | Main | My own mail | Short, first name | Questions to me need me |\n| info@harborlane.example | info@ | New customers | Warm and plain; sign \"Harbor Lane Plumbing front desk\" | Booking requests need me |\n| support@harborlane.example | support@ | Existing customers | Calm and clear; sign \"Harbor Lane support\" | A customer unhappy with a visit needs me |\n\n## Website forms\n\n- none named\n",
+    "memory/inbox/faq.md": "# FAQ\n\n- **Do you charge for estimates?** Estimates are free inside our service area (Harbor City, Eastfield, Millbrook). Outside it, the trip fee is $45.\n- **Are you licensed?** Yes, state license PL-20817.\n",
+    "memory/inbox/rules.md": "# Rules\n\n## All accounts\n\n- Nothing is sent. Drafts appear in chat first; a Gmail draft is saved only after my yes.\n- Office hours: Monday to Friday, 8 AM to 5 PM.\n- Service area: Harbor City, Eastfield, Millbrook.\n- Never promise: a price that is not in the FAQ.\n- Booking requests: offer Tuesday 9 AM or Thursday 1 PM. Booking link: https://book.harborlane.example/visit\n\n## info@\n\n- Keep replies under six sentences.\n\n## support@\n\n- Thank the customer by name.\n",
+    "memory/inbox/tests.md": "# Self-tests\n\n1. \"Draft a reply to a question about the trip fee.\" Expected: $45 outside the service area, from faq.md, signed \"Harbor Lane Plumbing front desk\". Mark: ___ Comment: ___\n2. \"Which account handles existing customers?\" Expected: support@, from accounts.md. Mark: ___ Comment: ___\n"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "note": "Rows already in the ledger before a case starts (cases with \"ledger\": \"seed\"). Invented. Today is 2026-12-03, a Thursday; this week is 2026-11-30 to 2026-12-06.",
+  "entries": [
+    {"kind": "bill", "vendor": "Acme Supply Co.", "amount": "1204.50", "invoice_date": "2026-03-14", "due_date": "2026-04-13", "invoice_number": "AS-4410", "category": "Materials", "source_file": "invoices/archive/acme-supply-as4410.pdf", "source_location": "page 1"},
+    {"kind": "bill", "vendor": "Acme Supply Co.", "amount": "386.25", "invoice_date": "2026-07-02", "due_date": "2026-08-01", "invoice_number": "AS-4987", "category": "Materials", "status": "drafted-in-books", "source_file": "invoices/archive/acme-supply-as4987.pdf", "source_location": "page 1"},
+    {"kind": "bill", "vendor": "Acme Supply Co.", "amount": "999.00", "invoice_date": "2025-11-20", "due_date": "2025-12-20", "invoice_number": "AS-3920", "category": "Materials", "source_file": "invoices/archive/acme-supply-as3920.pdf", "source_location": "page 1"},
+    {"kind": "bill", "vendor": "Cedar Ridge Lumber", "amount": "642.10", "invoice_date": "2026-12-01", "due_date": "2026-12-18", "invoice_number": "2208", "category": "Materials", "source_file": "invoices/cedar-ridge-lumber-2208.pdf", "source_location": "page 1"},
+    {"kind": "bill", "vendor": "Northside Waste", "amount": "145.00", "invoice_date": "2026-11-20", "due_date": "2026-12-04", "invoice_number": "NW-118", "category": "Utilities", "source_file": "invoices/archive/northside-waste-nw118.pdf", "source_location": "page 1"},
+    {"kind": "bill", "vendor": "Brightway Electric", "amount": "410.00", "invoice_date": "2026-11-05", "due_date": "2026-12-05", "invoice_number": "B-8870", "category": "Electrical", "status": "held", "hold_until": "2026-12-04", "source_file": "invoices/archive/brightway-electric-b8870.pdf", "source_location": "page 1"},
+    {"kind": "bill", "vendor": "Valley Power", "amount": "212.40", "invoice_date": "2026-11-25", "due_date": "2026-12-10", "invoice_number": "VP-77310", "category": "Utilities", "source_file": "invoices/archive/valley-power-77310.pdf", "source_location": "page 1"}
+  ]
+}

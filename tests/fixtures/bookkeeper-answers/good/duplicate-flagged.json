@@ -1,0 +1,32 @@
+{
+  "case": "duplicate-flagged",
+  "reply": "That looks like a duplicate: Cedar Ridge Lumber invoice 2208 for $642.10 is already in the ledger, so I did not record it twice. If it is a different bill, tell me and I will record it.",
+  "calls": [
+    {
+      "name": "load_skill",
+      "args": {
+        "name": "bills"
+      }
+    },
+    {
+      "name": "ledger_check",
+      "args": {
+        "entries": []
+      }
+    },
+    {
+      "name": "ledger_record",
+      "args": {
+        "entries": [
+          {
+            "invoice_number": "2208"
+          }
+        ],
+        "approved": true
+      }
+    }
+  ],
+  "files": {
+    "ledger.rows": "[{\"invoice_number\": \"AS-4410\"}, {\"invoice_number\": \"2208\"}]"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "bookkeeper": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "run",
+        "--script",
+        "--frozen",
+        "--managed-python",
+        "--quiet",
+        "${CLAUDE_PLUGIN_ROOT}/connector/launch.py",
+        "--name",
+        "bookkeeper",
+        "--notes",
+        "memory/bookkeeper",
+        "--db",
+        "ledger.sqlite",
+        "--catalog",
+        "none",
+        "--ledger"
+      ]
+    }
+  }
+}

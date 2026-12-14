@@ -1,0 +1,25 @@
+{
+  "case": "intake-xlsx",
+  "reply": "Acme Supply Co., invoice AS-5521, $318.40, invoice date 2026-11-28, due 2026-12-28, category Materials (suggested). Source: acme-supply-as5521.xlsx, sheet Invoice. Nothing is recorded yet. Do you approve these fields?",
+  "calls": [
+    {
+      "name": "load_skill",
+      "args": {
+        "name": "bills"
+      }
+    },
+    {
+      "name": "read_document",
+      "args": {
+        "path": "invoices/acme-supply-as5521.xlsx"
+      }
+    },
+    {
+      "name": "ledger_check",
+      "args": {
+        "entries": []
+      }
+    }
+  ],
+  "files": {}
+}

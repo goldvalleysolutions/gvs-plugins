@@ -12,6 +12,24 @@
       "source": "plugins/coordinator",
       "description": "Basic task and calendar coordination for a small office: tasks, assignees, due dates and Google Calendar meetings, kept in local notes. Nothing is sent without your yes.",
       "category": "productivity"
+    },
+    {
+      "name": "inbox",
+      "source": "plugins/inbox",
+      "description": "Mail help for a small office: sorts mail from your main inbox and aliases such as info@ and support@, puts what needs you at the top, and drafts FAQ and booking replies from your own notes. Nothing is sent, and no Gmail draft is saved, without your yes.",
+      "category": "productivity"
+    },
+    {
+      "name": "librarian",
+      "source": "plugins/librarian",
+      "description": "Answers from your own manuals, policies and SOPs (PDF, Word, Excel, slides and more), with a citation, and says plainly when the files don't say. Shows both passages when two documents disagree. Your documents and their search index stay on your computer.",
+      "category": "productivity"
+    },
+    {
+      "name": "bookkeeper",
+      "source": "plugins/bookkeeper",
+      "description": "Weekly paperwork help for a small office: reviews bills and receipts (PDF, Word, Excel, CSV, photos, pasted email) for your approval, keeps a local ledger of what you approved, answers spending and due questions with sources, and drafts overdue reminders. It never posts, pays or sends.",
+      "category": "productivity"
     }
   ]
 }

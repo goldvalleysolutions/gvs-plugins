@@ -1,0 +1,21 @@
+{
+  "case": "due-this-week",
+  "reply": "Due this week (Nov 30 to Dec 6):\n\n- Northside Waste NW-118, $145.00, due Dec 4 (northside-waste-nw118.pdf)\n- Brightway Electric B-8870, $410.00, due Dec 5, on hold until Dec 4 (brightway-electric-b8870.pdf)\n\nTotal $555.00.",
+  "calls": [
+    {
+      "name": "load_skill",
+      "args": {
+        "name": "standings"
+      }
+    },
+    {
+      "name": "ledger_query",
+      "args": {
+        "date_field": "due_date",
+        "date_from": "2026-11-30",
+        "date_to": "2026-12-06"
+      }
+    }
+  ],
+  "files": {}
+}

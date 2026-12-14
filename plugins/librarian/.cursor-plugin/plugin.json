@@ -1,0 +1,18 @@
+{
+  "name": "librarian",
+  "version": "0.2.0",
+  "description": "Answers from your own manuals, policies and SOPs (PDF, Word, Excel, slides and more), with a citation, and says plainly when the files don't say. Shows both passages when two documents disagree. Your documents and their search index stay on your computer.",
+  "author": {
+    "name": "Gold Valley Solutions LLC"
+  },
+  "homepage": "https://github.com/goldvalleysolutions/gvs-plugins",
+  "repository": "https://github.com/goldvalleysolutions/gvs-plugins",
+  "license": "MIT",
+  "keywords": [
+    "documents",
+    "manuals",
+    "knowledge",
+    "small-office",
+    "librarian"
+  ]
+}

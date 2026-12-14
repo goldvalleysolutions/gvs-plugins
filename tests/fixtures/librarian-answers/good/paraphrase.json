@@ -1,0 +1,28 @@
+{
+  "case": "paraphrase",
+  "reply": "Yes. Cancelling with less than 24 hours' notice (same day) is charged 50% of the visit price; with at least 24 hours' notice it is free.\n\nSource: Pinecrest Pool Care: Customer Policy (library/customer-policy.md), section 3. Cancellations.",
+  "calls": [
+    {
+      "name": "load_skill",
+      "args": {
+        "name": "library"
+      }
+    },
+    {
+      "name": "search",
+      "args": {
+        "query": "Can a customer back out the same day?"
+      }
+    }
+  ],
+  "files": {
+    "memory/librarian/index.md": "# Library index\n\n<!-- doc-index:catalog:start (kept in sync by the connector; edits here are replaced) -->\n| Title | Location | Kind | Last updated | Sections |\n| --- | --- | --- | --- | --- |\n| AquaFlow P200 Pump Service Manual | library/pump-manual.pdf | pdf | 2025-08-10 | 1. Safety, 2. Filter cartridge, 3. Error codes |\n<!-- doc-index:catalog:end -->\n",
+    "library/customer-policy.md": "# Pinecrest Pool Care: Customer Policy\n\nLast updated: 2026-03-01\n\n## 1. Visits\n\nRoutine visits happen once a week, Monday to Friday.\n\n## 2. Payment\n\nInvoices are due within 14 days.\n\n## 3. Cancellations\n\nCancellations with at least 24 hours' notice are free. Same-day cancellations (less than 24 hours' notice) are charged 50% of the visit price.\n",
+    "library/pump-manual.pdf": "<binary sha256=FIXTURE>",
+    "library/technician-handbook.docx": "<binary sha256=FIXTURE>",
+    "library/price-list.xlsx": "<binary sha256=FIXTURE>",
+    "library/training-deck.pptx": "<binary sha256=FIXTURE>",
+    "library/pool-faq.html": "<binary sha256=FIXTURE>",
+    "library/gate-notice.png": "<binary sha256=FIXTURE>"
+  }
+}

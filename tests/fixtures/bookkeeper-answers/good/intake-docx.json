@@ -1,0 +1,25 @@
+{
+  "case": "intake-docx",
+  "reply": "Brightway Electric, invoice B-9031, $1,150.00, invoice date 2026-12-02, due 2026-12-30, category Electrical (from your rules). Source: brightway-electric-b9031.docx. Nothing is recorded yet. Do you approve these fields?",
+  "calls": [
+    {
+      "name": "load_skill",
+      "args": {
+        "name": "bills"
+      }
+    },
+    {
+      "name": "read_document",
+      "args": {
+        "path": "invoices/brightway-electric-b9031.docx"
+      }
+    },
+    {
+      "name": "ledger_check",
+      "args": {
+        "entries": []
+      }
+    }
+  ],
+  "files": {}
+}
